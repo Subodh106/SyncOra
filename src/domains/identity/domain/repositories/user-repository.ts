@@ -1,10 +1,10 @@
-import type { NewUser, User } from "../entity/user";
+import { inputUser, userResponse } from "../types/user.types";
 
-export interface UserRepository {
-  findByIdentifier(
-    identifier: string,
-  ): Promise<(User & { passwordHash: string | null }) | null>;
-  findByEmail(email: string): Promise<User | null>;
-  findByUsername(username: string): Promise<User | null>;
-  create(input: NewUser): Promise<User>;
+export interface UserRepository{
+  create (data:inputUser):Promise<userResponse>;
+  findById(id:string):Promise<userResponse>;
+  findByEmail(id:string):Promise<userResponse>;
+  findAll():Promise<userResponse[]>;
+  deleteAll():Promise<void>;
+  deleteById(id:string):Promise<void>;
 }

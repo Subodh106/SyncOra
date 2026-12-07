@@ -9,6 +9,6 @@ export async function POST(request: NextRequest) {
     const response = await registerUser(email, name, password);
     return new ApiResponse(201, "User registered successfully", response);
   } catch (error: unknown) {
-    return ApiError.from(error);
+    return ApiError.toResponse(error)
   }
 }

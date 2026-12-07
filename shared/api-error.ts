@@ -5,10 +5,12 @@ type ApiErrorOptions = {
   extra?: Record<string, unknown>;
 };
 
-export class ApiError extends NextResponse {
+export class ApiError extends Error {
   readonly success = false;
-  readonly message: string;
+  readonly status: number;
   readonly data?: unknown;
+  readonly headers?: HeadersInit;
+  readonly extra: Record<string, unknown>;
 
   constructor(
     status: number,
@@ -16,31 +18,33 @@ export class ApiError extends NextResponse {
     data?: unknown,
     options: ApiErrorOptions = {},
   ) {
-    super(
-      JSON.stringify({
-        ...options.extra,
-        success: false,
-        status,
-        message,
-        data,
-      }),
-      {
-        status,
-        headers: {
-          "Content-Type": "application/json",
-          ...Object.fromEntries(new Headers(options.headers)),
-        },
-      },
-    );
-    this.message = message;
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
     this.data = data;
+    this.headers = options.headers;
+    this.extra = options.extra ?? {};
   }
 
-  static from(error: unknown): ApiError {
-    if (error instanceof ApiError) {
-      return error;
-    }
+  toResponse(): NextResponse {
+    return ApiError.toResponse(this);
+  }
 
-    return new ApiError(500, "Internal server error");
+  static toResponse(error: unknown): NextResponse {
+    const apiError =
+      error instanceof ApiError
+        ? error
+        : new ApiError(500, "Internal server error");
+
+    return NextResponse.json(
+      {
+        ...apiError.extra,
+        success: false,
+        status: apiError.status,
+        message: apiError.message,
+        data: apiError.data,
+      },
+      { status: apiError.status, headers: apiError.headers },
+    );
   }
 }

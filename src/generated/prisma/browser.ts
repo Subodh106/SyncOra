@@ -23,17 +23,32 @@ export * from './enums';
  */
 export type User = Prisma.UserModel
 /**
- * Model Account
+ * Model organization
  * 
  */
-export type Account = Prisma.AccountModel
+export type organization = Prisma.organizationModel
 /**
- * Model Session
+ * Model organizationMember
  * 
  */
-export type Session = Prisma.SessionModel
+export type organizationMember = Prisma.organizationMemberModel
 /**
- * Model VerificationToken
+ * Model workspace
  * 
  */
-export type VerificationToken = Prisma.VerificationTokenModel
+export type workspace = Prisma.workspaceModel
+/**
+ * Model workspaceMember
+ * 
+ */
+export type workspaceMember = Prisma.workspaceMemberModel
+/**
+ * Model Project
+ * 
+ */
+export type Project = Prisma.ProjectModel
+/**
+ * Model projectMember
+ * 
+ */
+export type projectMember = Prisma.projectMemberModel
