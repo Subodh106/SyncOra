@@ -7,13 +7,10 @@ import { issueToken } from "@/domains/identity/application/use-case/issue-token"
 export async function POST(request: NextRequest) {
   try {
     const { email, name, password } = await request.json();
-    console.log("Email , name , password:",email,name,password)
     const response = await registerUser(email, name, password);
-    console.log("response")
     const token = await issueToken(response.id)
-    console.log(response.id,response.email,response.name)
     const res = new ApiResponse(201, "User registered successfully", response);
-    res.cookies.set("token", token, {
+    res.cookies.set("token", "token", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",

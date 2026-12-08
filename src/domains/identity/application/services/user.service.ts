@@ -11,17 +11,9 @@ export async function registerUser(email: string, name: string, password: string
     if(isEmailExist){
         throw new ApiError(409,"Email Already exist!");
     }
-    console.log("after email check ")
     const passwordHash= await hashPassowrd(password);
-    console.log("after hashing ")
-    const user =  await userRepository.create({ email, name, passwordHash });
-    console.log("after creating")
-    console.log(user)
-    return user;
+    return  await userRepository.create({ email, name, passwordHash });
   } catch (error: unknown) {
-    if (error instanceof ApiError) {
-      throw error;
-    }
     console.log(error)
     throw new ApiError(500, "Internal server error",error);
   }

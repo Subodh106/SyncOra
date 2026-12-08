@@ -9,7 +9,8 @@ export const userRepository:UserRepository = {
       try {
         console.log("in create ")
         const user = await prisma.users.create({
-      data
+      data,
+      select:userSelect
     });
     console.log("after create")
     console.log(user);
