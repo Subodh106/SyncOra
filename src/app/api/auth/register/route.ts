@@ -3,6 +3,7 @@ import { ApiError } from "../../../../../shared/api-error";
 import { ApiResponse } from "../../../../../shared/api-response";
 import { registerUser } from "@/domains/identity/application/services/user.service";
 import { issueToken } from "@/domains/identity/application/use-case/issue-token";
+import { setToken } from "@/domains/identity/application/use-case/set-token";
 
 export async function POST(request: NextRequest) {
   try {
@@ -10,14 +11,7 @@ export async function POST(request: NextRequest) {
     const response = await registerUser(email, name, password);
     const token = await issueToken(response.id)
     const res = new ApiResponse(201, "User registered successfully", response);
-    res.cookies.set("token", "token", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-      path: "/",
-      maxAge: 1 * 24 * 3600, // 1 day
-    });
-    return res;
+    return setToken(res,token);
   } catch (error: unknown) {
     return ApiError.toResponse(error)
   }
