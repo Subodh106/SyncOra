@@ -192,8 +192,8 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   createdorganizations?: Prisma.OrganizationListRelationFilter
   organizationMemberships?: Prisma.OrganizationMemberListRelationFilter
-  workspaceMemberships?: Prisma.WorkspaceMemberListRelationFilter
   projectMemberships?: Prisma.ProjectMemberListRelationFilter
+  workspaceMemberships?: Prisma.WorkspaceMemberListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -205,8 +205,8 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   createdorganizations?: Prisma.organizationOrderByRelationAggregateInput
   organizationMemberships?: Prisma.organizationMemberOrderByRelationAggregateInput
-  workspaceMemberships?: Prisma.workspaceMemberOrderByRelationAggregateInput
   projectMemberships?: Prisma.projectMemberOrderByRelationAggregateInput
+  workspaceMemberships?: Prisma.workspaceMemberOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -221,8 +221,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   createdorganizations?: Prisma.OrganizationListRelationFilter
   organizationMemberships?: Prisma.OrganizationMemberListRelationFilter
-  workspaceMemberships?: Prisma.WorkspaceMemberListRelationFilter
   projectMemberships?: Prisma.ProjectMemberListRelationFilter
+  workspaceMemberships?: Prisma.WorkspaceMemberListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -250,29 +250,29 @@ export type UserScalarWhereWithAggregatesInput = {
 }
 
 export type UserCreateInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   createdorganizations?: Prisma.organizationCreateNestedManyWithoutCreatorInput
   organizationMemberships?: Prisma.organizationMemberCreateNestedManyWithoutUserInput
-  workspaceMemberships?: Prisma.workspaceMemberCreateNestedManyWithoutUserInput
   projectMemberships?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  workspaceMemberships?: Prisma.workspaceMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   createdorganizations?: Prisma.organizationUncheckedCreateNestedManyWithoutCreatorInput
   organizationMemberships?: Prisma.organizationMemberUncheckedCreateNestedManyWithoutUserInput
-  workspaceMemberships?: Prisma.workspaceMemberUncheckedCreateNestedManyWithoutUserInput
   projectMemberships?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  workspaceMemberships?: Prisma.workspaceMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -284,8 +284,8 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdorganizations?: Prisma.organizationUpdateManyWithoutCreatorNestedInput
   organizationMemberships?: Prisma.organizationMemberUpdateManyWithoutUserNestedInput
-  workspaceMemberships?: Prisma.workspaceMemberUpdateManyWithoutUserNestedInput
   projectMemberships?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  workspaceMemberships?: Prisma.workspaceMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -297,17 +297,17 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdorganizations?: Prisma.organizationUncheckedUpdateManyWithoutCreatorNestedInput
   organizationMemberships?: Prisma.organizationMemberUncheckedUpdateManyWithoutUserNestedInput
-  workspaceMemberships?: Prisma.workspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   projectMemberships?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  workspaceMemberships?: Prisma.workspaceMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
 }
 
 export type UserUpdateManyMutationInput = {
@@ -326,6 +326,11 @@ export type UserUncheckedUpdateManyInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -353,19 +358,6 @@ export type UserMinOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type UserScalarRelationFilter = {
-  is?: Prisma.UserWhereInput
-  isNot?: Prisma.UserWhereInput
-}
-
-export type StringFieldUpdateOperationsInput = {
-  set?: string
-}
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
 }
 
 export type UserCreateNestedOneWithoutCreatedorganizationsInput = {
@@ -425,27 +417,27 @@ export type UserUpdateOneRequiredWithoutProjectMembershipsNestedInput = {
 }
 
 export type UserCreateWithoutCreatedorganizationsInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   organizationMemberships?: Prisma.organizationMemberCreateNestedManyWithoutUserInput
-  workspaceMemberships?: Prisma.workspaceMemberCreateNestedManyWithoutUserInput
   projectMemberships?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  workspaceMemberships?: Prisma.workspaceMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedorganizationsInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   organizationMemberships?: Prisma.organizationMemberUncheckedCreateNestedManyWithoutUserInput
-  workspaceMemberships?: Prisma.workspaceMemberUncheckedCreateNestedManyWithoutUserInput
   projectMemberships?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  workspaceMemberships?: Prisma.workspaceMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedorganizationsInput = {
@@ -472,8 +464,8 @@ export type UserUpdateWithoutCreatedorganizationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationMemberships?: Prisma.organizationMemberUpdateManyWithoutUserNestedInput
-  workspaceMemberships?: Prisma.workspaceMemberUpdateManyWithoutUserNestedInput
   projectMemberships?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  workspaceMemberships?: Prisma.workspaceMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedorganizationsInput = {
@@ -484,32 +476,32 @@ export type UserUncheckedUpdateWithoutCreatedorganizationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationMemberships?: Prisma.organizationMemberUncheckedUpdateManyWithoutUserNestedInput
-  workspaceMemberships?: Prisma.workspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   projectMemberships?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  workspaceMemberships?: Prisma.workspaceMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOrganizationMembershipsInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   createdorganizations?: Prisma.organizationCreateNestedManyWithoutCreatorInput
-  workspaceMemberships?: Prisma.workspaceMemberCreateNestedManyWithoutUserInput
   projectMemberships?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  workspaceMemberships?: Prisma.workspaceMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOrganizationMembershipsInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   createdorganizations?: Prisma.organizationUncheckedCreateNestedManyWithoutCreatorInput
-  workspaceMemberships?: Prisma.workspaceMemberUncheckedCreateNestedManyWithoutUserInput
   projectMemberships?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  workspaceMemberships?: Prisma.workspaceMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOrganizationMembershipsInput = {
@@ -536,8 +528,8 @@ export type UserUpdateWithoutOrganizationMembershipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdorganizations?: Prisma.organizationUpdateManyWithoutCreatorNestedInput
-  workspaceMemberships?: Prisma.workspaceMemberUpdateManyWithoutUserNestedInput
   projectMemberships?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  workspaceMemberships?: Prisma.workspaceMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrganizationMembershipsInput = {
@@ -548,29 +540,29 @@ export type UserUncheckedUpdateWithoutOrganizationMembershipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdorganizations?: Prisma.organizationUncheckedUpdateManyWithoutCreatorNestedInput
-  workspaceMemberships?: Prisma.workspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   projectMemberships?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  workspaceMemberships?: Prisma.workspaceMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutWorkspaceMembershipsInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   createdorganizations?: Prisma.organizationCreateNestedManyWithoutCreatorInput
   organizationMemberships?: Prisma.organizationMemberCreateNestedManyWithoutUserInput
   projectMemberships?: Prisma.projectMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWorkspaceMembershipsInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   createdorganizations?: Prisma.organizationUncheckedCreateNestedManyWithoutCreatorInput
   organizationMemberships?: Prisma.organizationMemberUncheckedCreateNestedManyWithoutUserInput
   projectMemberships?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
@@ -617,24 +609,24 @@ export type UserUncheckedUpdateWithoutWorkspaceMembershipsInput = {
 }
 
 export type UserCreateWithoutProjectMembershipsInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   createdorganizations?: Prisma.organizationCreateNestedManyWithoutCreatorInput
   organizationMemberships?: Prisma.organizationMemberCreateNestedManyWithoutUserInput
   workspaceMemberships?: Prisma.workspaceMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProjectMembershipsInput = {
-  id?: string
+  id: string
   name: string
   email: string
   passwordHash: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   createdorganizations?: Prisma.organizationUncheckedCreateNestedManyWithoutCreatorInput
   organizationMemberships?: Prisma.organizationMemberUncheckedCreateNestedManyWithoutUserInput
   workspaceMemberships?: Prisma.workspaceMemberUncheckedCreateNestedManyWithoutUserInput
@@ -688,15 +680,15 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
 export type UserCountOutputType = {
   createdorganizations: number
   organizationMemberships: number
-  workspaceMemberships: number
   projectMemberships: number
+  workspaceMemberships: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdorganizations?: boolean | UserCountOutputTypeCountCreatedorganizationsArgs
   organizationMemberships?: boolean | UserCountOutputTypeCountOrganizationMembershipsArgs
-  workspaceMemberships?: boolean | UserCountOutputTypeCountWorkspaceMembershipsArgs
   projectMemberships?: boolean | UserCountOutputTypeCountProjectMembershipsArgs
+  workspaceMemberships?: boolean | UserCountOutputTypeCountWorkspaceMembershipsArgs
 }
 
 /**
@@ -726,15 +718,15 @@ export type UserCountOutputTypeCountOrganizationMembershipsArgs<ExtArgs extends 
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountWorkspaceMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.workspaceMemberWhereInput
+export type UserCountOutputTypeCountProjectMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.projectMemberWhereInput
 }
 
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountProjectMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.projectMemberWhereInput
+export type UserCountOutputTypeCountWorkspaceMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.workspaceMemberWhereInput
 }
 
 
@@ -747,8 +739,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   createdorganizations?: boolean | Prisma.User$createdorganizationsArgs<ExtArgs>
   organizationMemberships?: boolean | Prisma.User$organizationMembershipsArgs<ExtArgs>
-  workspaceMemberships?: boolean | Prisma.User$workspaceMembershipsArgs<ExtArgs>
   projectMemberships?: boolean | Prisma.User$projectMembershipsArgs<ExtArgs>
+  workspaceMemberships?: boolean | Prisma.User$workspaceMembershipsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -783,8 +775,8 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdorganizations?: boolean | Prisma.User$createdorganizationsArgs<ExtArgs>
   organizationMemberships?: boolean | Prisma.User$organizationMembershipsArgs<ExtArgs>
-  workspaceMemberships?: boolean | Prisma.User$workspaceMembershipsArgs<ExtArgs>
   projectMemberships?: boolean | Prisma.User$projectMembershipsArgs<ExtArgs>
+  workspaceMemberships?: boolean | Prisma.User$workspaceMembershipsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -795,8 +787,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     createdorganizations: Prisma.$organizationPayload<ExtArgs>[]
     organizationMemberships: Prisma.$organizationMemberPayload<ExtArgs>[]
-    workspaceMemberships: Prisma.$workspaceMemberPayload<ExtArgs>[]
     projectMemberships: Prisma.$projectMemberPayload<ExtArgs>[]
+    workspaceMemberships: Prisma.$workspaceMemberPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1201,8 +1193,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   createdorganizations<T extends Prisma.User$createdorganizationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdorganizationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$organizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   organizationMemberships<T extends Prisma.User$organizationMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$organizationMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$organizationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  workspaceMemberships<T extends Prisma.User$workspaceMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workspaceMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$workspaceMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectMemberships<T extends Prisma.User$projectMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$projectMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workspaceMemberships<T extends Prisma.User$workspaceMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workspaceMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$workspaceMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1679,30 +1671,6 @@ export type User$organizationMembershipsArgs<ExtArgs extends runtime.Types.Exten
 }
 
 /**
- * User.workspaceMemberships
- */
-export type User$workspaceMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the workspaceMember
-   */
-  select?: Prisma.workspaceMemberSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the workspaceMember
-   */
-  omit?: Prisma.workspaceMemberOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.workspaceMemberInclude<ExtArgs> | null
-  where?: Prisma.workspaceMemberWhereInput
-  orderBy?: Prisma.workspaceMemberOrderByWithRelationInput | Prisma.workspaceMemberOrderByWithRelationInput[]
-  cursor?: Prisma.workspaceMemberWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.WorkspaceMemberScalarFieldEnum | Prisma.WorkspaceMemberScalarFieldEnum[]
-}
-
-/**
  * User.projectMemberships
  */
 export type User$projectMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1724,6 +1692,30 @@ export type User$projectMembershipsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.ProjectMemberScalarFieldEnum | Prisma.ProjectMemberScalarFieldEnum[]
+}
+
+/**
+ * User.workspaceMemberships
+ */
+export type User$workspaceMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the workspaceMember
+   */
+  select?: Prisma.workspaceMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the workspaceMember
+   */
+  omit?: Prisma.workspaceMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.workspaceMemberInclude<ExtArgs> | null
+  where?: Prisma.workspaceMemberWhereInput
+  orderBy?: Prisma.workspaceMemberOrderByWithRelationInput | Prisma.workspaceMemberOrderByWithRelationInput[]
+  cursor?: Prisma.workspaceMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkspaceMemberScalarFieldEnum | Prisma.WorkspaceMemberScalarFieldEnum[]
 }
 
 /**

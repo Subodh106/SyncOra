@@ -183,8 +183,8 @@ export type workspaceWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"workspace"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"workspace"> | Date | string
   projects?: Prisma.ProjectListRelationFilter
-  workspaceMembers?: Prisma.WorkspaceMemberListRelationFilter
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.organizationWhereInput>
+  workspaceMembers?: Prisma.WorkspaceMemberListRelationFilter
 }
 
 export type workspaceOrderByWithRelationInput = {
@@ -194,8 +194,8 @@ export type workspaceOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   projects?: Prisma.ProjectOrderByRelationAggregateInput
-  workspaceMembers?: Prisma.workspaceMemberOrderByRelationAggregateInput
   organization?: Prisma.organizationOrderByWithRelationInput
+  workspaceMembers?: Prisma.workspaceMemberOrderByRelationAggregateInput
 }
 
 export type workspaceWhereUniqueInput = Prisma.AtLeast<{
@@ -208,8 +208,8 @@ export type workspaceWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"workspace"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"workspace"> | Date | string
   projects?: Prisma.ProjectListRelationFilter
-  workspaceMembers?: Prisma.WorkspaceMemberListRelationFilter
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.organizationWhereInput>
+  workspaceMembers?: Prisma.WorkspaceMemberListRelationFilter
 }, "id">
 
 export type workspaceOrderByWithAggregationInput = {
@@ -240,8 +240,8 @@ export type workspaceCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.ProjectCreateNestedManyWithoutWorkspaceInput
-  workspaceMembers?: Prisma.workspaceMemberCreateNestedManyWithoutWorkspaceInput
   organization: Prisma.organizationCreateNestedOneWithoutWorkspacesInput
+  workspaceMembers?: Prisma.workspaceMemberCreateNestedManyWithoutWorkspaceInput
 }
 
 export type workspaceUncheckedCreateInput = {
@@ -260,8 +260,8 @@ export type workspaceUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.ProjectUpdateManyWithoutWorkspaceNestedInput
-  workspaceMembers?: Prisma.workspaceMemberUpdateManyWithoutWorkspaceNestedInput
   organization?: Prisma.organizationUpdateOneRequiredWithoutWorkspacesNestedInput
+  workspaceMembers?: Prisma.workspaceMemberUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type workspaceUncheckedUpdateInput = {
@@ -518,8 +518,8 @@ export type workspaceCreateWithoutProjectsInput = {
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  workspaceMembers?: Prisma.workspaceMemberCreateNestedManyWithoutWorkspaceInput
   organization: Prisma.organizationCreateNestedOneWithoutWorkspacesInput
+  workspaceMembers?: Prisma.workspaceMemberCreateNestedManyWithoutWorkspaceInput
 }
 
 export type workspaceUncheckedCreateWithoutProjectsInput = {
@@ -552,8 +552,8 @@ export type workspaceUpdateWithoutProjectsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workspaceMembers?: Prisma.workspaceMemberUpdateManyWithoutWorkspaceNestedInput
   organization?: Prisma.organizationUpdateOneRequiredWithoutWorkspacesNestedInput
+  workspaceMembers?: Prisma.workspaceMemberUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type workspaceUncheckedUpdateWithoutProjectsInput = {
@@ -644,8 +644,8 @@ export type workspaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   createdAt?: boolean
   updatedAt?: boolean
   projects?: boolean | Prisma.workspace$projectsArgs<ExtArgs>
-  workspaceMembers?: boolean | Prisma.workspace$workspaceMembersArgs<ExtArgs>
   organization?: boolean | Prisma.organizationDefaultArgs<ExtArgs>
+  workspaceMembers?: boolean | Prisma.workspace$workspaceMembersArgs<ExtArgs>
   _count?: boolean | Prisma.WorkspaceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workspace"]>
 
@@ -678,8 +678,8 @@ export type workspaceSelectScalar = {
 export type workspaceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "organizationId" | "createdAt" | "updatedAt", ExtArgs["result"]["workspace"]>
 export type workspaceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | Prisma.workspace$projectsArgs<ExtArgs>
-  workspaceMembers?: boolean | Prisma.workspace$workspaceMembersArgs<ExtArgs>
   organization?: boolean | Prisma.organizationDefaultArgs<ExtArgs>
+  workspaceMembers?: boolean | Prisma.workspace$workspaceMembersArgs<ExtArgs>
   _count?: boolean | Prisma.WorkspaceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type workspaceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -693,8 +693,8 @@ export type $workspacePayload<ExtArgs extends runtime.Types.Extensions.InternalA
   name: "workspace"
   objects: {
     projects: Prisma.$ProjectPayload<ExtArgs>[]
-    workspaceMembers: Prisma.$workspaceMemberPayload<ExtArgs>[]
     organization: Prisma.$organizationPayload<ExtArgs>
+    workspaceMembers: Prisma.$workspaceMemberPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1097,8 +1097,8 @@ readonly fields: workspaceFieldRefs;
 export interface Prisma__workspaceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   projects<T extends Prisma.workspace$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.workspace$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  workspaceMembers<T extends Prisma.workspace$workspaceMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.workspace$workspaceMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$workspaceMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   organization<T extends Prisma.organizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organizationDefaultArgs<ExtArgs>>): Prisma.Prisma__organizationClient<runtime.Types.Result.GetResult<Prisma.$organizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  workspaceMembers<T extends Prisma.workspace$workspaceMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.workspace$workspaceMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$workspaceMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

@@ -8,11 +8,12 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/User'
+export type * from './models/users'
 export type * from './models/organization'
 export type * from './models/organizationMember'
 export type * from './models/workspace'
 export type * from './models/workspaceMember'
 export type * from './models/Project'
 export type * from './models/projectMember'
+export type * from './models/User'
 export type * from './commonInputTypes'

@@ -347,48 +347,6 @@ export type workspaceMemberMinOrderByAggregateInput = {
   updateAt?: Prisma.SortOrder
 }
 
-export type workspaceMemberCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput> | Prisma.workspaceMemberCreateWithoutUserInput[] | Prisma.workspaceMemberUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.workspaceMemberCreateOrConnectWithoutUserInput | Prisma.workspaceMemberCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.workspaceMemberCreateManyUserInputEnvelope
-  connect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
-}
-
-export type workspaceMemberUncheckedCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput> | Prisma.workspaceMemberCreateWithoutUserInput[] | Prisma.workspaceMemberUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.workspaceMemberCreateOrConnectWithoutUserInput | Prisma.workspaceMemberCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.workspaceMemberCreateManyUserInputEnvelope
-  connect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
-}
-
-export type workspaceMemberUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput> | Prisma.workspaceMemberCreateWithoutUserInput[] | Prisma.workspaceMemberUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.workspaceMemberCreateOrConnectWithoutUserInput | Prisma.workspaceMemberCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.workspaceMemberUpsertWithWhereUniqueWithoutUserInput | Prisma.workspaceMemberUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.workspaceMemberCreateManyUserInputEnvelope
-  set?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
-  disconnect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
-  delete?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
-  connect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
-  update?: Prisma.workspaceMemberUpdateWithWhereUniqueWithoutUserInput | Prisma.workspaceMemberUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.workspaceMemberUpdateManyWithWhereWithoutUserInput | Prisma.workspaceMemberUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.workspaceMemberScalarWhereInput | Prisma.workspaceMemberScalarWhereInput[]
-}
-
-export type workspaceMemberUncheckedUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput> | Prisma.workspaceMemberCreateWithoutUserInput[] | Prisma.workspaceMemberUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.workspaceMemberCreateOrConnectWithoutUserInput | Prisma.workspaceMemberCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.workspaceMemberUpsertWithWhereUniqueWithoutUserInput | Prisma.workspaceMemberUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.workspaceMemberCreateManyUserInputEnvelope
-  set?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
-  disconnect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
-  delete?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
-  connect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
-  update?: Prisma.workspaceMemberUpdateWithWhereUniqueWithoutUserInput | Prisma.workspaceMemberUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.workspaceMemberUpdateManyWithWhereWithoutUserInput | Prisma.workspaceMemberUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.workspaceMemberScalarWhereInput | Prisma.workspaceMemberScalarWhereInput[]
-}
-
 export type workspaceMemberCreateNestedManyWithoutWorkspaceInput = {
   create?: Prisma.XOR<Prisma.workspaceMemberCreateWithoutWorkspaceInput, Prisma.workspaceMemberUncheckedCreateWithoutWorkspaceInput> | Prisma.workspaceMemberCreateWithoutWorkspaceInput[] | Prisma.workspaceMemberUncheckedCreateWithoutWorkspaceInput[]
   connectOrCreate?: Prisma.workspaceMemberCreateOrConnectWithoutWorkspaceInput | Prisma.workspaceMemberCreateOrConnectWithoutWorkspaceInput[]
@@ -431,58 +389,46 @@ export type workspaceMemberUncheckedUpdateManyWithoutWorkspaceNestedInput = {
   deleteMany?: Prisma.workspaceMemberScalarWhereInput | Prisma.workspaceMemberScalarWhereInput[]
 }
 
-export type workspaceMemberCreateWithoutUserInput = {
-  id?: string
-  role?: $Enums.Roles
-  createdAt?: Date | string
-  updateAt?: Date | string
-  workspace: Prisma.workspaceCreateNestedOneWithoutWorkspaceMembersInput
+export type workspaceMemberCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput> | Prisma.workspaceMemberCreateWithoutUserInput[] | Prisma.workspaceMemberUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.workspaceMemberCreateOrConnectWithoutUserInput | Prisma.workspaceMemberCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.workspaceMemberCreateManyUserInputEnvelope
+  connect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
 }
 
-export type workspaceMemberUncheckedCreateWithoutUserInput = {
-  id?: string
-  workspaceId: string
-  role?: $Enums.Roles
-  createdAt?: Date | string
-  updateAt?: Date | string
+export type workspaceMemberUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput> | Prisma.workspaceMemberCreateWithoutUserInput[] | Prisma.workspaceMemberUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.workspaceMemberCreateOrConnectWithoutUserInput | Prisma.workspaceMemberCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.workspaceMemberCreateManyUserInputEnvelope
+  connect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
 }
 
-export type workspaceMemberCreateOrConnectWithoutUserInput = {
-  where: Prisma.workspaceMemberWhereUniqueInput
-  create: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput>
+export type workspaceMemberUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput> | Prisma.workspaceMemberCreateWithoutUserInput[] | Prisma.workspaceMemberUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.workspaceMemberCreateOrConnectWithoutUserInput | Prisma.workspaceMemberCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.workspaceMemberUpsertWithWhereUniqueWithoutUserInput | Prisma.workspaceMemberUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.workspaceMemberCreateManyUserInputEnvelope
+  set?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
+  disconnect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
+  delete?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
+  connect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
+  update?: Prisma.workspaceMemberUpdateWithWhereUniqueWithoutUserInput | Prisma.workspaceMemberUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.workspaceMemberUpdateManyWithWhereWithoutUserInput | Prisma.workspaceMemberUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.workspaceMemberScalarWhereInput | Prisma.workspaceMemberScalarWhereInput[]
 }
 
-export type workspaceMemberCreateManyUserInputEnvelope = {
-  data: Prisma.workspaceMemberCreateManyUserInput | Prisma.workspaceMemberCreateManyUserInput[]
-  skipDuplicates?: boolean
-}
-
-export type workspaceMemberUpsertWithWhereUniqueWithoutUserInput = {
-  where: Prisma.workspaceMemberWhereUniqueInput
-  update: Prisma.XOR<Prisma.workspaceMemberUpdateWithoutUserInput, Prisma.workspaceMemberUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput>
-}
-
-export type workspaceMemberUpdateWithWhereUniqueWithoutUserInput = {
-  where: Prisma.workspaceMemberWhereUniqueInput
-  data: Prisma.XOR<Prisma.workspaceMemberUpdateWithoutUserInput, Prisma.workspaceMemberUncheckedUpdateWithoutUserInput>
-}
-
-export type workspaceMemberUpdateManyWithWhereWithoutUserInput = {
-  where: Prisma.workspaceMemberScalarWhereInput
-  data: Prisma.XOR<Prisma.workspaceMemberUpdateManyMutationInput, Prisma.workspaceMemberUncheckedUpdateManyWithoutUserInput>
-}
-
-export type workspaceMemberScalarWhereInput = {
-  AND?: Prisma.workspaceMemberScalarWhereInput | Prisma.workspaceMemberScalarWhereInput[]
-  OR?: Prisma.workspaceMemberScalarWhereInput[]
-  NOT?: Prisma.workspaceMemberScalarWhereInput | Prisma.workspaceMemberScalarWhereInput[]
-  id?: Prisma.StringFilter<"workspaceMember"> | string
-  userId?: Prisma.StringFilter<"workspaceMember"> | string
-  workspaceId?: Prisma.StringFilter<"workspaceMember"> | string
-  role?: Prisma.EnumRolesFilter<"workspaceMember"> | $Enums.Roles
-  createdAt?: Prisma.DateTimeFilter<"workspaceMember"> | Date | string
-  updateAt?: Prisma.DateTimeFilter<"workspaceMember"> | Date | string
+export type workspaceMemberUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput> | Prisma.workspaceMemberCreateWithoutUserInput[] | Prisma.workspaceMemberUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.workspaceMemberCreateOrConnectWithoutUserInput | Prisma.workspaceMemberCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.workspaceMemberUpsertWithWhereUniqueWithoutUserInput | Prisma.workspaceMemberUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.workspaceMemberCreateManyUserInputEnvelope
+  set?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
+  disconnect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
+  delete?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
+  connect?: Prisma.workspaceMemberWhereUniqueInput | Prisma.workspaceMemberWhereUniqueInput[]
+  update?: Prisma.workspaceMemberUpdateWithWhereUniqueWithoutUserInput | Prisma.workspaceMemberUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.workspaceMemberUpdateManyWithWhereWithoutUserInput | Prisma.workspaceMemberUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.workspaceMemberScalarWhereInput | Prisma.workspaceMemberScalarWhereInput[]
 }
 
 export type workspaceMemberCreateWithoutWorkspaceInput = {
@@ -527,7 +473,27 @@ export type workspaceMemberUpdateManyWithWhereWithoutWorkspaceInput = {
   data: Prisma.XOR<Prisma.workspaceMemberUpdateManyMutationInput, Prisma.workspaceMemberUncheckedUpdateManyWithoutWorkspaceInput>
 }
 
-export type workspaceMemberCreateManyUserInput = {
+export type workspaceMemberScalarWhereInput = {
+  AND?: Prisma.workspaceMemberScalarWhereInput | Prisma.workspaceMemberScalarWhereInput[]
+  OR?: Prisma.workspaceMemberScalarWhereInput[]
+  NOT?: Prisma.workspaceMemberScalarWhereInput | Prisma.workspaceMemberScalarWhereInput[]
+  id?: Prisma.StringFilter<"workspaceMember"> | string
+  userId?: Prisma.StringFilter<"workspaceMember"> | string
+  workspaceId?: Prisma.StringFilter<"workspaceMember"> | string
+  role?: Prisma.EnumRolesFilter<"workspaceMember"> | $Enums.Roles
+  createdAt?: Prisma.DateTimeFilter<"workspaceMember"> | Date | string
+  updateAt?: Prisma.DateTimeFilter<"workspaceMember"> | Date | string
+}
+
+export type workspaceMemberCreateWithoutUserInput = {
+  id?: string
+  role?: $Enums.Roles
+  createdAt?: Date | string
+  updateAt?: Date | string
+  workspace: Prisma.workspaceCreateNestedOneWithoutWorkspaceMembersInput
+}
+
+export type workspaceMemberUncheckedCreateWithoutUserInput = {
   id?: string
   workspaceId: string
   role?: $Enums.Roles
@@ -535,28 +501,30 @@ export type workspaceMemberCreateManyUserInput = {
   updateAt?: Date | string
 }
 
-export type workspaceMemberUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workspace?: Prisma.workspaceUpdateOneRequiredWithoutWorkspaceMembersNestedInput
+export type workspaceMemberCreateOrConnectWithoutUserInput = {
+  where: Prisma.workspaceMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput>
 }
 
-export type workspaceMemberUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type workspaceMemberCreateManyUserInputEnvelope = {
+  data: Prisma.workspaceMemberCreateManyUserInput | Prisma.workspaceMemberCreateManyUserInput[]
+  skipDuplicates?: boolean
 }
 
-export type workspaceMemberUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type workspaceMemberUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.workspaceMemberWhereUniqueInput
+  update: Prisma.XOR<Prisma.workspaceMemberUpdateWithoutUserInput, Prisma.workspaceMemberUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.workspaceMemberCreateWithoutUserInput, Prisma.workspaceMemberUncheckedCreateWithoutUserInput>
+}
+
+export type workspaceMemberUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.workspaceMemberWhereUniqueInput
+  data: Prisma.XOR<Prisma.workspaceMemberUpdateWithoutUserInput, Prisma.workspaceMemberUncheckedUpdateWithoutUserInput>
+}
+
+export type workspaceMemberUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.workspaceMemberScalarWhereInput
+  data: Prisma.XOR<Prisma.workspaceMemberUpdateManyMutationInput, Prisma.workspaceMemberUncheckedUpdateManyWithoutUserInput>
 }
 
 export type workspaceMemberCreateManyWorkspaceInput = {
@@ -586,6 +554,38 @@ export type workspaceMemberUncheckedUpdateWithoutWorkspaceInput = {
 export type workspaceMemberUncheckedUpdateManyWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type workspaceMemberCreateManyUserInput = {
+  id?: string
+  workspaceId: string
+  role?: $Enums.Roles
+  createdAt?: Date | string
+  updateAt?: Date | string
+}
+
+export type workspaceMemberUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workspace?: Prisma.workspaceUpdateOneRequiredWithoutWorkspaceMembersNestedInput
+}
+
+export type workspaceMemberUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type workspaceMemberUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string

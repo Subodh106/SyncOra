@@ -18,10 +18,10 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
- * Model User
+ * Model users
  * 
  */
-export type User = Prisma.UserModel
+export type users = Prisma.usersModel
 /**
  * Model organization
  * 
@@ -52,3 +52,8 @@ export type Project = Prisma.ProjectModel
  * 
  */
 export type projectMember = Prisma.projectMemberModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel

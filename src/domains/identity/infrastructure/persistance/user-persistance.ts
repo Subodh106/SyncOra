@@ -7,13 +7,15 @@ import { userSelect } from "../database/user-select";
 export const userRepository:UserRepository = {
    async create(data) {
       try {
-        const user = await prisma.user.create({
-      data,
-      select: userSelect
+        console.log("in create ")
+        const user = await prisma.users.create({
+      data
     });
+    console.log("after create")
     console.log(user);
     return user;
       } catch (error:any) {
+        console.log('error:',error.message)
         throw new ApiError(500,error.message).toResponse();
       } 
   },
@@ -31,7 +33,7 @@ export const userRepository:UserRepository = {
         }
       )
     } catch (error:any) {
-        throw new ApiError(500,error.message).toResponse();
+        throw new ApiError(500,"Database error",error).toResponse();
     }
   },
   findAll: function (): Promise<userResponse[]> {

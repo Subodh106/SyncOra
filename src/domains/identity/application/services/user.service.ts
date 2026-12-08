@@ -13,14 +13,16 @@ export async function registerUser(email: string, name: string, password: string
     }
     console.log("after email check ")
     const passwordHash= await hashPassowrd(password);
+    console.log("after hashing ")
     const user =  await userRepository.create({ email, name, passwordHash });
-
+    console.log("after creating")
     console.log(user)
     return user;
   } catch (error: unknown) {
     if (error instanceof ApiError) {
       throw error;
     }
-    throw new ApiError(500, "Internal server error");
+    console.log(error)
+    throw new ApiError(500, "Internal server error",error);
   }
 }

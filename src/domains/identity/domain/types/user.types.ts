@@ -7,7 +7,7 @@ export type userResponse={
 }
 
 export type inputUser ={
-    email:string;
     name:string;
-    passwordHash:string
+    email:string;
+    passwordHash:string;
 }
