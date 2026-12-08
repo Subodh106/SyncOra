@@ -14,14 +14,14 @@ export async function authenticateUser(
   ) {
     return null;
   }
-
-  const user = await users.findByIdentifier(identifier);
-  if (
-    !user?.passwordHash ||
-    !(await verifyPassword(input.password, user.passwordHash))
-  ) {
-    return null;
-  }
-
-  return { id: user.id, email: user.email, username: user.username };
 }
+//   const user = await users.findById(identifier);
+//   if (
+//     !user?.passwordHash ||
+//     !(await verifyPassword(input.password, user.passwordHash))
+//   ) {
+//     return null;
+//   }
+
+//   return { id: user.id, email: user.email, username: user.username };
+// }

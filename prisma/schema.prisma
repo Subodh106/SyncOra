@@ -7,112 +7,100 @@ datasource db {
   provider = "postgresql"
 }
 
-model User {
-  id            String    @id @default(cuid())
-  name          String
-  email         String   @unique
-  passwordHash  String
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-
-  createdorganizations organization[] @relation("OrganizationCreator")
-
-  organizationMemberships organizationMember[]
-
-  workspaceMemberships workspaceMember[] 
-
-  projectMemberships projectMember[]
-}
-
-model organization{
-  id        String @id @default(cuid())
-  name      String
-  createdBy String
-  creator   User   @relation("OrganizationCreator", fields: [createdBy], references: [id],onDelete: Restrict)
-  members organizationMember[]
+model organization {
+  id         String               @id @default(cuid())
+  name       String
+  createdBy  String
+  createdAt  DateTime             @default(now())
+  updateAt   DateTime             @updatedAt
+  creator    User                 @relation("OrganizationCreator", fields: [createdBy], references: [id])
+  members    organizationMember[]
   workspaces workspace[]
-
-  createdAt DateTime @default(now())
-  updateAt  DateTime  @updatedAt
 
   @@index([createdBy])
 }
 
-model organizationMember{
-  id    String  @id @default(cuid())
-  userId    String 
-  user  User @relation(fields: [userId],references: [id],onDelete: Cascade)
-  role  Roles  @default(MEMBER)
-  organizationId    String
-  organization    organization    @relation(fields: [organizationId],references: [id],onDelete: Cascade)
-  createdAt DateTime  @default(now())
-  updateAt  DateTime  @updatedAt
+model organizationMember {
+  id             String       @id @default(cuid())
+  userId         String
+  role           Roles        @default(MEMBER)
+  organizationId String
+  createdAt      DateTime     @default(now())
+  updateAt       DateTime     @updatedAt
+  organization   organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([organizationId,userId])
+  @@unique([organizationId, userId])
   @@index([userId])
 }
 
-model workspace{
-  id    String @id @default(cuid())
-  name    String
-  organizationId String
-
-  
-  projects Project[]
-  workspaceMembers workspaceMember[] 
-  organization    organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+model workspace {
+  id               String            @id @default(cuid())
+  name             String
+  organizationId   String
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  projects         Project[]
+  organization     organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  workspaceMembers workspaceMember[]
 
   @@index([organizationId])
 }
 
-model   workspaceMember{
-  id    String    @id   @default(cuid())
-  userId   String   
-  workspaceId   String
+model workspaceMember {
+  id          String    @id @default(cuid())
+  userId      String
+  workspaceId String
+  role        Roles     @default(MEMBER)
+  createdAt   DateTime  @default(now())
+  updateAt    DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
 
-  user  User  @relation(fields: [userId],references: [id],onDelete: Cascade) 
-  role    Roles   @default(MEMBER)
-  workspace   workspace   @relation(fields: [workspaceId],references: [id],onDelete: Cascade)
-  createdAt DateTime   @default(now())
-  updateAt  DateTime  @updatedAt
-
-  @@unique([workspaceId,userId])
+  @@unique([workspaceId, userId])
   @@index([userId])
 }
 
-model Project{
-  id    String @id @default(cuid())
-  name    String
-  workspaceId   String 
-
-  workspace   workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+model Project {
+  id             String          @id @default(cuid())
+  name           String
+  workspaceId    String
+  createdAt      DateTime
+  updatedAt      DateTime
+  workspace      workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   projectMembers projectMember[]
-
-  createdAt   DateTime 
-  updatedAt   DateTime
 
   @@index([workspaceId])
 }
 
-model projectMember{
-  id    String @id  @default(cuid())
-  userId   String
-  role    String  @default("MEMBER")
-  projectId   String
+model projectMember {
+  id        String   @id @default(cuid())
+  userId    String
+  role      String   @default("MEMBER")
+  projectId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  projects  Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  user    User  @relation(fields: [userId],references: [id],onDelete: Cascade)
-  projects Project @relation(fields: [projectId],references: [id],onDelete: Cascade)
-
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime  @updatedAt
-
-  @@unique([projectId,userId])
+  @@unique([projectId, userId])
   @@index([userId])
 }
 
-enum  Roles{
+model User {
+  id                      String               @id
+  name                    String
+  email                   String               @unique
+  passwordHash            String
+  createdAt               DateTime             @default(now())
+  updatedAt               DateTime
+  createdorganizations    organization[]       @relation("OrganizationCreator")
+  organizationMemberships organizationMember[]
+  projectMemberships      projectMember[]
+  workspaceMemberships    workspaceMember[]
+}
+
+enum Roles {
   ADMIN
   MEMBER
-} 
+}
