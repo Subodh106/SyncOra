@@ -11,3 +11,9 @@ export type inputUser ={
     email:string;
     passwordHash:string;
 }
+
+export type hashAndEmail = {
+    id:string;
+    email:string,
+    passwordHash:string
+}
