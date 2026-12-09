@@ -2,30 +2,33 @@ import { prisma } from "@/infrastructure/database/prisma";
 import { UserRepository } from "../../domain/repositories/user-repository";
 import { userResponse } from "../../domain/types/user.types";
 import { ApiError } from "../../../../../shared/api-error";
-import { userSelect } from "../database/user-select";
+import { hashAndEmailSelect, userSelect } from "../database/user-select";
 
 export const userRepository:UserRepository = {
    async create(data) {
-      try {
-        console.log("in create ")
-        const user = await prisma.users.create({
+        return await prisma.users.create({
       data,
       select:userSelect
     });
-    console.log("after create")
-    console.log(user);
-    return user;
-      } catch (error:any) {
-        console.log('error:',error.message)
-        throw new ApiError(500,error.message).toResponse();
-      } 
   },
-  findById: function (id: string): Promise<userResponse> {
-    throw new Error("Function not implemented.");
+  async findById(id:string){
+    return await prisma.users.findUnique({
+      where:{
+        id:id
+      },
+      select:userSelect
+    })
+  },
+  async findHashByEmail(email:string){
+    return await prisma.users.findUnique({
+      where:{
+        email:email,
+      },
+      select:hashAndEmailSelect
+    })
   },
   async findByEmail(email:string){
-    try {
-      return await prisma.user.findUnique(
+      return await prisma.users.findUnique(
         {
           where:{
             email:email
@@ -33,17 +36,20 @@ export const userRepository:UserRepository = {
           select:userSelect
         }
       )
-    } catch (error:any) {
-        throw new ApiError(500,"Database error",error).toResponse();
-    }
   },
-  findAll: function (): Promise<userResponse[]> {
-    throw new Error("Function not implemented.");
+  async findAll(){
+    return await prisma.users.findMany({
+      select:userSelect
+    });
   },
-  deleteAll: function (): Promise<void> {
-    throw new Error("Function not implemented.");
+  async deleteAll(){
+    await prisma.users.deleteMany();
   },
-  deleteById: function (id: string): Promise<void> {
-    throw new Error("Function not implemented.");
+  async deleteById(id:string){
+    await prisma.users.delete({
+      where:{
+        id:id
+      }
+    })
   }
 }
