@@ -1,9 +1,10 @@
-import { inputUser, userResponse } from "../types/user.types";
+import { hashAndEmail, inputUser, userResponse } from "../types/user.types";
 
 export interface UserRepository{
   create (data:inputUser):Promise<userResponse>;
-  findById(id:string):Promise<userResponse>;
+  findById(id:string):Promise<userResponse|null>;
   findByEmail(email:string):Promise<userResponse|null>;
+  findHashByEmail(email:string):Promise<hashAndEmail|null>
   findAll():Promise<userResponse[]>;
   deleteAll():Promise<void>;
   deleteById(id:string):Promise<void>;
