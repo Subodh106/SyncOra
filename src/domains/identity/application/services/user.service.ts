@@ -1,20 +1,38 @@
 import { ApiError } from "../../../../../shared/api-error";
+import { userResponse } from "../../domain/types/user.types";
 import { userRepository } from "../../infrastructure/persistance/user-persistance";
-import  hashPassowrd  from "../use-case/hash-password";
+import { checkPassword } from "../use-case/check-password";
+import hashPassword from "../use-case/hash-password";
 
-export async function registerUser(email: string, name: string, password: string) {
-  try {
-    if (!email || !name || !password) {
-      throw new ApiError(400, "Email, name, and password are required").toResponse();
-    }
-    const isEmailExist = await userRepository.findByEmail(email);
-    if(isEmailExist){
-        throw new ApiError(409,"Email Already exist!");
-    }
-    const passwordHash= await hashPassowrd(password);
-    return  await userRepository.create({ email, name, passwordHash });
-  } catch (error: unknown) {
-    console.log(error)
-    throw new ApiError(500, "Internal server error",error);
+export async function registerUser(email: string, name: string, password: string):Promise<userResponse> {
+  if (!email || !name || !password) {
+    throw new ApiError(400, "Email, name, and password are required");
   }
+
+  const isEmailExist = await userRepository.findByEmail(email);
+  if (isEmailExist) {
+    throw new ApiError(409, "Email already exists!");
+  }
+
+  const passwordHash = await hashPassword(password);
+  return await userRepository.create({ email, name, passwordHash });
+}   
+
+export async function loginUser(email:string,password:string):Promise<userResponse>{
+  if(!email || !password){
+    throw new ApiError(400,"Email , password are required");
+  }
+  const isEmailExist = await userRepository.findByEmail(email);
+  if(!isEmailExist){
+    throw new ApiError(404,"User doesn't exist!");
+  }
+  const HashByEmail = await userRepository.findHashByEmail(email);
+  if(!HashByEmail?.passwordHash){
+    throw new ApiError(400,"User is invalid!")    
+  }
+  const isPasswordCorrect = await checkPassword(password, HashByEmail.passwordHash)
+  if(!isPasswordCorrect){
+    throw new ApiError(401,"Invalid credentails!")
+  }
+  return isEmailExist;
 }
