@@ -30,12 +30,11 @@ export class ApiError extends Error {
     return ApiError.toResponse(this);
   }
 
-  static toResponse(error:any): NextResponse {
-    const apiError =
-      error instanceof ApiError
-        ? error
-        : new ApiError(500, error.message);
-
+  static toResponse(error:unknown): NextResponse {
+      const apiError =
+    error instanceof ApiError
+      ? error
+      : new ApiError(500, error instanceof Error ?  error.message:"");
     return NextResponse.json(
       {
         ...apiError.extra,
