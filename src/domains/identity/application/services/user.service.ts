@@ -4,8 +4,8 @@ import { userRepository } from "../../infrastructure/persistance/user-persistanc
 import { checkPassword } from "../use-case/check-password";
 import hashPassword from "../use-case/hash-password";
 
-export async function registerUser(email: string, name: string, password: string):Promise<userResponse> {
-  if (!email || !name || !password) {
+export async function registerUser(email: string, username: string, password: string):Promise<userResponse> {
+  if (!email || !username || !password) {
     throw new ApiError(400, "Email, name, and password are required");
   }
 
@@ -15,7 +15,7 @@ export async function registerUser(email: string, name: string, password: string
   }
 
   const passwordHash = await hashPassword(password);
-  return await userRepository.create({ email, name, passwordHash });
+  return await userRepository.create({ email, username, passwordHash });
 }   
 
 export async function loginUser(email:string,password:string):Promise<userResponse>{
