@@ -7,8 +7,8 @@ import { apiWrapper } from "../../../../../shared/api-wrapper";
 import { ApiResponse } from "../../../../../shared/api-response";
 
 export const POST = apiWrapper(async (req) => {
-  const { email, name, password } = await req.json();
-  const response = await registerUser(email, name, password);
+  const { email, username, password } = await req.json();
+  const response = await registerUser(email, username, password);
   const token = await issueToken(response.id);
   const res = new ApiResponse(201, "User registered successfully", response);
   return setToken(res, token);
