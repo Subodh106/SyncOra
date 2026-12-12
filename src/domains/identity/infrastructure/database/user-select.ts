@@ -2,15 +2,15 @@ import { Prisma } from "@/generated/prisma/client";
 
 export const userSelect = {
   id: true,
-  name: true,
+  username:true,
   email: true,
   createdAt: true,
   updatedAt: true,
-} satisfies Prisma.UserSelect;
+} 
 
-export type UserResponse = Prisma.UserGetPayload<{
-  select: typeof userSelect;
-}>;
+// export type UserResponse = Prisma.UserGetPayload<{
+//   select: typeof userSelect;
+// }>;
 
 export const hashAndEmailSelect = {
   id:true,
