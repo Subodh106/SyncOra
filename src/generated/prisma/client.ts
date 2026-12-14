@@ -77,7 +77,7 @@ export type Project = Prisma.ProjectModel
  */
 export type projectMember = Prisma.projectMemberModel
 /**
- * Model User
+ * Model activeUserContext
  * 
  */
-export type User = Prisma.UserModel
+export type activeUserContext = Prisma.activeUserContextModel

@@ -182,9 +182,10 @@ export type organizationWhereInput = {
   createdBy?: Prisma.StringFilter<"organization"> | string
   createdAt?: Prisma.DateTimeFilter<"organization"> | Date | string
   updateAt?: Prisma.DateTimeFilter<"organization"> | Date | string
-  creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  creator?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   members?: Prisma.OrganizationMemberListRelationFilter
   workspaces?: Prisma.WorkspaceListRelationFilter
+  userContext?: Prisma.XOR<Prisma.ActiveUserContextNullableScalarRelationFilter, Prisma.activeUserContextWhereInput> | null
 }
 
 export type organizationOrderByWithRelationInput = {
@@ -193,9 +194,10 @@ export type organizationOrderByWithRelationInput = {
   createdBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updateAt?: Prisma.SortOrder
-  creator?: Prisma.UserOrderByWithRelationInput
+  creator?: Prisma.usersOrderByWithRelationInput
   members?: Prisma.organizationMemberOrderByRelationAggregateInput
   workspaces?: Prisma.workspaceOrderByRelationAggregateInput
+  userContext?: Prisma.activeUserContextOrderByWithRelationInput
 }
 
 export type organizationWhereUniqueInput = Prisma.AtLeast<{
@@ -207,9 +209,10 @@ export type organizationWhereUniqueInput = Prisma.AtLeast<{
   createdBy?: Prisma.StringFilter<"organization"> | string
   createdAt?: Prisma.DateTimeFilter<"organization"> | Date | string
   updateAt?: Prisma.DateTimeFilter<"organization"> | Date | string
-  creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  creator?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   members?: Prisma.OrganizationMemberListRelationFilter
   workspaces?: Prisma.WorkspaceListRelationFilter
+  userContext?: Prisma.XOR<Prisma.ActiveUserContextNullableScalarRelationFilter, Prisma.activeUserContextWhereInput> | null
 }, "id">
 
 export type organizationOrderByWithAggregationInput = {
@@ -239,9 +242,10 @@ export type organizationCreateInput = {
   name: string
   createdAt?: Date | string
   updateAt?: Date | string
-  creator: Prisma.UserCreateNestedOneWithoutCreatedorganizationsInput
+  creator: Prisma.usersCreateNestedOneWithoutCreatedorganizationsInput
   members?: Prisma.organizationMemberCreateNestedManyWithoutOrganizationInput
   workspaces?: Prisma.workspaceCreateNestedManyWithoutOrganizationInput
+  userContext?: Prisma.activeUserContextCreateNestedOneWithoutActiveorganizationInput
 }
 
 export type organizationUncheckedCreateInput = {
@@ -252,6 +256,7 @@ export type organizationUncheckedCreateInput = {
   updateAt?: Date | string
   members?: Prisma.organizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   workspaces?: Prisma.workspaceUncheckedCreateNestedManyWithoutOrganizationInput
+  userContext?: Prisma.activeUserContextUncheckedCreateNestedOneWithoutActiveorganizationInput
 }
 
 export type organizationUpdateInput = {
@@ -259,9 +264,10 @@ export type organizationUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedorganizationsNestedInput
+  creator?: Prisma.usersUpdateOneRequiredWithoutCreatedorganizationsNestedInput
   members?: Prisma.organizationMemberUpdateManyWithoutOrganizationNestedInput
   workspaces?: Prisma.workspaceUpdateManyWithoutOrganizationNestedInput
+  userContext?: Prisma.activeUserContextUpdateOneWithoutActiveorganizationNestedInput
 }
 
 export type organizationUncheckedUpdateInput = {
@@ -272,6 +278,7 @@ export type organizationUncheckedUpdateInput = {
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.organizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   workspaces?: Prisma.workspaceUncheckedUpdateManyWithoutOrganizationNestedInput
+  userContext?: Prisma.activeUserContextUncheckedUpdateOneWithoutActiveorganizationNestedInput
 }
 
 export type organizationCreateManyInput = {
@@ -295,6 +302,16 @@ export type organizationUncheckedUpdateManyInput = {
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OrganizationListRelationFilter = {
+  every?: Prisma.organizationWhereInput
+  some?: Prisma.organizationWhereInput
+  none?: Prisma.organizationWhereInput
+}
+
+export type organizationOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type organizationCountOrderByAggregateInput = {
@@ -326,42 +343,9 @@ export type OrganizationScalarRelationFilter = {
   isNot?: Prisma.organizationWhereInput
 }
 
-export type OrganizationListRelationFilter = {
-  every?: Prisma.organizationWhereInput
-  some?: Prisma.organizationWhereInput
-  none?: Prisma.organizationWhereInput
-}
-
-export type organizationOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
-export type organizationCreateNestedOneWithoutMembersInput = {
-  create?: Prisma.XOR<Prisma.organizationCreateWithoutMembersInput, Prisma.organizationUncheckedCreateWithoutMembersInput>
-  connectOrCreate?: Prisma.organizationCreateOrConnectWithoutMembersInput
-  connect?: Prisma.organizationWhereUniqueInput
-}
-
-export type organizationUpdateOneRequiredWithoutMembersNestedInput = {
-  create?: Prisma.XOR<Prisma.organizationCreateWithoutMembersInput, Prisma.organizationUncheckedCreateWithoutMembersInput>
-  connectOrCreate?: Prisma.organizationCreateOrConnectWithoutMembersInput
-  upsert?: Prisma.organizationUpsertWithoutMembersInput
-  connect?: Prisma.organizationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.organizationUpdateToOneWithWhereWithoutMembersInput, Prisma.organizationUpdateWithoutMembersInput>, Prisma.organizationUncheckedUpdateWithoutMembersInput>
-}
-
-export type organizationCreateNestedOneWithoutWorkspacesInput = {
-  create?: Prisma.XOR<Prisma.organizationCreateWithoutWorkspacesInput, Prisma.organizationUncheckedCreateWithoutWorkspacesInput>
-  connectOrCreate?: Prisma.organizationCreateOrConnectWithoutWorkspacesInput
-  connect?: Prisma.organizationWhereUniqueInput
-}
-
-export type organizationUpdateOneRequiredWithoutWorkspacesNestedInput = {
-  create?: Prisma.XOR<Prisma.organizationCreateWithoutWorkspacesInput, Prisma.organizationUncheckedCreateWithoutWorkspacesInput>
-  connectOrCreate?: Prisma.organizationCreateOrConnectWithoutWorkspacesInput
-  upsert?: Prisma.organizationUpsertWithoutWorkspacesInput
-  connect?: Prisma.organizationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.organizationUpdateToOneWithWhereWithoutWorkspacesInput, Prisma.organizationUpdateWithoutWorkspacesInput>, Prisma.organizationUncheckedUpdateWithoutWorkspacesInput>
+export type OrganizationNullableScalarRelationFilter = {
+  is?: Prisma.organizationWhereInput | null
+  isNot?: Prisma.organizationWhereInput | null
 }
 
 export type organizationCreateNestedManyWithoutCreatorInput = {
@@ -406,108 +390,48 @@ export type organizationUncheckedUpdateManyWithoutCreatorNestedInput = {
   deleteMany?: Prisma.organizationScalarWhereInput | Prisma.organizationScalarWhereInput[]
 }
 
-export type organizationCreateWithoutMembersInput = {
-  id?: string
-  name: string
-  createdAt?: Date | string
-  updateAt?: Date | string
-  creator: Prisma.UserCreateNestedOneWithoutCreatedorganizationsInput
-  workspaces?: Prisma.workspaceCreateNestedManyWithoutOrganizationInput
+export type organizationCreateNestedOneWithoutMembersInput = {
+  create?: Prisma.XOR<Prisma.organizationCreateWithoutMembersInput, Prisma.organizationUncheckedCreateWithoutMembersInput>
+  connectOrCreate?: Prisma.organizationCreateOrConnectWithoutMembersInput
+  connect?: Prisma.organizationWhereUniqueInput
 }
 
-export type organizationUncheckedCreateWithoutMembersInput = {
-  id?: string
-  name: string
-  createdBy: string
-  createdAt?: Date | string
-  updateAt?: Date | string
-  workspaces?: Prisma.workspaceUncheckedCreateNestedManyWithoutOrganizationInput
+export type organizationUpdateOneRequiredWithoutMembersNestedInput = {
+  create?: Prisma.XOR<Prisma.organizationCreateWithoutMembersInput, Prisma.organizationUncheckedCreateWithoutMembersInput>
+  connectOrCreate?: Prisma.organizationCreateOrConnectWithoutMembersInput
+  upsert?: Prisma.organizationUpsertWithoutMembersInput
+  connect?: Prisma.organizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.organizationUpdateToOneWithWhereWithoutMembersInput, Prisma.organizationUpdateWithoutMembersInput>, Prisma.organizationUncheckedUpdateWithoutMembersInput>
 }
 
-export type organizationCreateOrConnectWithoutMembersInput = {
-  where: Prisma.organizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.organizationCreateWithoutMembersInput, Prisma.organizationUncheckedCreateWithoutMembersInput>
+export type organizationCreateNestedOneWithoutWorkspacesInput = {
+  create?: Prisma.XOR<Prisma.organizationCreateWithoutWorkspacesInput, Prisma.organizationUncheckedCreateWithoutWorkspacesInput>
+  connectOrCreate?: Prisma.organizationCreateOrConnectWithoutWorkspacesInput
+  connect?: Prisma.organizationWhereUniqueInput
 }
 
-export type organizationUpsertWithoutMembersInput = {
-  update: Prisma.XOR<Prisma.organizationUpdateWithoutMembersInput, Prisma.organizationUncheckedUpdateWithoutMembersInput>
-  create: Prisma.XOR<Prisma.organizationCreateWithoutMembersInput, Prisma.organizationUncheckedCreateWithoutMembersInput>
-  where?: Prisma.organizationWhereInput
+export type organizationUpdateOneRequiredWithoutWorkspacesNestedInput = {
+  create?: Prisma.XOR<Prisma.organizationCreateWithoutWorkspacesInput, Prisma.organizationUncheckedCreateWithoutWorkspacesInput>
+  connectOrCreate?: Prisma.organizationCreateOrConnectWithoutWorkspacesInput
+  upsert?: Prisma.organizationUpsertWithoutWorkspacesInput
+  connect?: Prisma.organizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.organizationUpdateToOneWithWhereWithoutWorkspacesInput, Prisma.organizationUpdateWithoutWorkspacesInput>, Prisma.organizationUncheckedUpdateWithoutWorkspacesInput>
 }
 
-export type organizationUpdateToOneWithWhereWithoutMembersInput = {
-  where?: Prisma.organizationWhereInput
-  data: Prisma.XOR<Prisma.organizationUpdateWithoutMembersInput, Prisma.organizationUncheckedUpdateWithoutMembersInput>
+export type organizationCreateNestedOneWithoutUserContextInput = {
+  create?: Prisma.XOR<Prisma.organizationCreateWithoutUserContextInput, Prisma.organizationUncheckedCreateWithoutUserContextInput>
+  connectOrCreate?: Prisma.organizationCreateOrConnectWithoutUserContextInput
+  connect?: Prisma.organizationWhereUniqueInput
 }
 
-export type organizationUpdateWithoutMembersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedorganizationsNestedInput
-  workspaces?: Prisma.workspaceUpdateManyWithoutOrganizationNestedInput
-}
-
-export type organizationUncheckedUpdateWithoutMembersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workspaces?: Prisma.workspaceUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type organizationCreateWithoutWorkspacesInput = {
-  id?: string
-  name: string
-  createdAt?: Date | string
-  updateAt?: Date | string
-  creator: Prisma.UserCreateNestedOneWithoutCreatedorganizationsInput
-  members?: Prisma.organizationMemberCreateNestedManyWithoutOrganizationInput
-}
-
-export type organizationUncheckedCreateWithoutWorkspacesInput = {
-  id?: string
-  name: string
-  createdBy: string
-  createdAt?: Date | string
-  updateAt?: Date | string
-  members?: Prisma.organizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type organizationCreateOrConnectWithoutWorkspacesInput = {
-  where: Prisma.organizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.organizationCreateWithoutWorkspacesInput, Prisma.organizationUncheckedCreateWithoutWorkspacesInput>
-}
-
-export type organizationUpsertWithoutWorkspacesInput = {
-  update: Prisma.XOR<Prisma.organizationUpdateWithoutWorkspacesInput, Prisma.organizationUncheckedUpdateWithoutWorkspacesInput>
-  create: Prisma.XOR<Prisma.organizationCreateWithoutWorkspacesInput, Prisma.organizationUncheckedCreateWithoutWorkspacesInput>
-  where?: Prisma.organizationWhereInput
-}
-
-export type organizationUpdateToOneWithWhereWithoutWorkspacesInput = {
-  where?: Prisma.organizationWhereInput
-  data: Prisma.XOR<Prisma.organizationUpdateWithoutWorkspacesInput, Prisma.organizationUncheckedUpdateWithoutWorkspacesInput>
-}
-
-export type organizationUpdateWithoutWorkspacesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedorganizationsNestedInput
-  members?: Prisma.organizationMemberUpdateManyWithoutOrganizationNestedInput
-}
-
-export type organizationUncheckedUpdateWithoutWorkspacesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.organizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+export type organizationUpdateOneWithoutUserContextNestedInput = {
+  create?: Prisma.XOR<Prisma.organizationCreateWithoutUserContextInput, Prisma.organizationUncheckedCreateWithoutUserContextInput>
+  connectOrCreate?: Prisma.organizationCreateOrConnectWithoutUserContextInput
+  upsert?: Prisma.organizationUpsertWithoutUserContextInput
+  disconnect?: Prisma.organizationWhereInput | boolean
+  delete?: Prisma.organizationWhereInput | boolean
+  connect?: Prisma.organizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.organizationUpdateToOneWithWhereWithoutUserContextInput, Prisma.organizationUpdateWithoutUserContextInput>, Prisma.organizationUncheckedUpdateWithoutUserContextInput>
 }
 
 export type organizationCreateWithoutCreatorInput = {
@@ -517,6 +441,7 @@ export type organizationCreateWithoutCreatorInput = {
   updateAt?: Date | string
   members?: Prisma.organizationMemberCreateNestedManyWithoutOrganizationInput
   workspaces?: Prisma.workspaceCreateNestedManyWithoutOrganizationInput
+  userContext?: Prisma.activeUserContextCreateNestedOneWithoutActiveorganizationInput
 }
 
 export type organizationUncheckedCreateWithoutCreatorInput = {
@@ -526,6 +451,7 @@ export type organizationUncheckedCreateWithoutCreatorInput = {
   updateAt?: Date | string
   members?: Prisma.organizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   workspaces?: Prisma.workspaceUncheckedCreateNestedManyWithoutOrganizationInput
+  userContext?: Prisma.activeUserContextUncheckedCreateNestedOneWithoutActiveorganizationInput
 }
 
 export type organizationCreateOrConnectWithoutCreatorInput = {
@@ -565,6 +491,174 @@ export type organizationScalarWhereInput = {
   updateAt?: Prisma.DateTimeFilter<"organization"> | Date | string
 }
 
+export type organizationCreateWithoutMembersInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updateAt?: Date | string
+  creator: Prisma.usersCreateNestedOneWithoutCreatedorganizationsInput
+  workspaces?: Prisma.workspaceCreateNestedManyWithoutOrganizationInput
+  userContext?: Prisma.activeUserContextCreateNestedOneWithoutActiveorganizationInput
+}
+
+export type organizationUncheckedCreateWithoutMembersInput = {
+  id?: string
+  name: string
+  createdBy: string
+  createdAt?: Date | string
+  updateAt?: Date | string
+  workspaces?: Prisma.workspaceUncheckedCreateNestedManyWithoutOrganizationInput
+  userContext?: Prisma.activeUserContextUncheckedCreateNestedOneWithoutActiveorganizationInput
+}
+
+export type organizationCreateOrConnectWithoutMembersInput = {
+  where: Prisma.organizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.organizationCreateWithoutMembersInput, Prisma.organizationUncheckedCreateWithoutMembersInput>
+}
+
+export type organizationUpsertWithoutMembersInput = {
+  update: Prisma.XOR<Prisma.organizationUpdateWithoutMembersInput, Prisma.organizationUncheckedUpdateWithoutMembersInput>
+  create: Prisma.XOR<Prisma.organizationCreateWithoutMembersInput, Prisma.organizationUncheckedCreateWithoutMembersInput>
+  where?: Prisma.organizationWhereInput
+}
+
+export type organizationUpdateToOneWithWhereWithoutMembersInput = {
+  where?: Prisma.organizationWhereInput
+  data: Prisma.XOR<Prisma.organizationUpdateWithoutMembersInput, Prisma.organizationUncheckedUpdateWithoutMembersInput>
+}
+
+export type organizationUpdateWithoutMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.usersUpdateOneRequiredWithoutCreatedorganizationsNestedInput
+  workspaces?: Prisma.workspaceUpdateManyWithoutOrganizationNestedInput
+  userContext?: Prisma.activeUserContextUpdateOneWithoutActiveorganizationNestedInput
+}
+
+export type organizationUncheckedUpdateWithoutMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workspaces?: Prisma.workspaceUncheckedUpdateManyWithoutOrganizationNestedInput
+  userContext?: Prisma.activeUserContextUncheckedUpdateOneWithoutActiveorganizationNestedInput
+}
+
+export type organizationCreateWithoutWorkspacesInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updateAt?: Date | string
+  creator: Prisma.usersCreateNestedOneWithoutCreatedorganizationsInput
+  members?: Prisma.organizationMemberCreateNestedManyWithoutOrganizationInput
+  userContext?: Prisma.activeUserContextCreateNestedOneWithoutActiveorganizationInput
+}
+
+export type organizationUncheckedCreateWithoutWorkspacesInput = {
+  id?: string
+  name: string
+  createdBy: string
+  createdAt?: Date | string
+  updateAt?: Date | string
+  members?: Prisma.organizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  userContext?: Prisma.activeUserContextUncheckedCreateNestedOneWithoutActiveorganizationInput
+}
+
+export type organizationCreateOrConnectWithoutWorkspacesInput = {
+  where: Prisma.organizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.organizationCreateWithoutWorkspacesInput, Prisma.organizationUncheckedCreateWithoutWorkspacesInput>
+}
+
+export type organizationUpsertWithoutWorkspacesInput = {
+  update: Prisma.XOR<Prisma.organizationUpdateWithoutWorkspacesInput, Prisma.organizationUncheckedUpdateWithoutWorkspacesInput>
+  create: Prisma.XOR<Prisma.organizationCreateWithoutWorkspacesInput, Prisma.organizationUncheckedCreateWithoutWorkspacesInput>
+  where?: Prisma.organizationWhereInput
+}
+
+export type organizationUpdateToOneWithWhereWithoutWorkspacesInput = {
+  where?: Prisma.organizationWhereInput
+  data: Prisma.XOR<Prisma.organizationUpdateWithoutWorkspacesInput, Prisma.organizationUncheckedUpdateWithoutWorkspacesInput>
+}
+
+export type organizationUpdateWithoutWorkspacesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.usersUpdateOneRequiredWithoutCreatedorganizationsNestedInput
+  members?: Prisma.organizationMemberUpdateManyWithoutOrganizationNestedInput
+  userContext?: Prisma.activeUserContextUpdateOneWithoutActiveorganizationNestedInput
+}
+
+export type organizationUncheckedUpdateWithoutWorkspacesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.organizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  userContext?: Prisma.activeUserContextUncheckedUpdateOneWithoutActiveorganizationNestedInput
+}
+
+export type organizationCreateWithoutUserContextInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updateAt?: Date | string
+  creator: Prisma.usersCreateNestedOneWithoutCreatedorganizationsInput
+  members?: Prisma.organizationMemberCreateNestedManyWithoutOrganizationInput
+  workspaces?: Prisma.workspaceCreateNestedManyWithoutOrganizationInput
+}
+
+export type organizationUncheckedCreateWithoutUserContextInput = {
+  id?: string
+  name: string
+  createdBy: string
+  createdAt?: Date | string
+  updateAt?: Date | string
+  members?: Prisma.organizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaces?: Prisma.workspaceUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type organizationCreateOrConnectWithoutUserContextInput = {
+  where: Prisma.organizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.organizationCreateWithoutUserContextInput, Prisma.organizationUncheckedCreateWithoutUserContextInput>
+}
+
+export type organizationUpsertWithoutUserContextInput = {
+  update: Prisma.XOR<Prisma.organizationUpdateWithoutUserContextInput, Prisma.organizationUncheckedUpdateWithoutUserContextInput>
+  create: Prisma.XOR<Prisma.organizationCreateWithoutUserContextInput, Prisma.organizationUncheckedCreateWithoutUserContextInput>
+  where?: Prisma.organizationWhereInput
+}
+
+export type organizationUpdateToOneWithWhereWithoutUserContextInput = {
+  where?: Prisma.organizationWhereInput
+  data: Prisma.XOR<Prisma.organizationUpdateWithoutUserContextInput, Prisma.organizationUncheckedUpdateWithoutUserContextInput>
+}
+
+export type organizationUpdateWithoutUserContextInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.usersUpdateOneRequiredWithoutCreatedorganizationsNestedInput
+  members?: Prisma.organizationMemberUpdateManyWithoutOrganizationNestedInput
+  workspaces?: Prisma.workspaceUpdateManyWithoutOrganizationNestedInput
+}
+
+export type organizationUncheckedUpdateWithoutUserContextInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.organizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaces?: Prisma.workspaceUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
 export type organizationCreateManyCreatorInput = {
   id?: string
   name: string
@@ -579,6 +673,7 @@ export type organizationUpdateWithoutCreatorInput = {
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.organizationMemberUpdateManyWithoutOrganizationNestedInput
   workspaces?: Prisma.workspaceUpdateManyWithoutOrganizationNestedInput
+  userContext?: Prisma.activeUserContextUpdateOneWithoutActiveorganizationNestedInput
 }
 
 export type organizationUncheckedUpdateWithoutCreatorInput = {
@@ -588,6 +683,7 @@ export type organizationUncheckedUpdateWithoutCreatorInput = {
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.organizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   workspaces?: Prisma.workspaceUncheckedUpdateManyWithoutOrganizationNestedInput
+  userContext?: Prisma.activeUserContextUncheckedUpdateOneWithoutActiveorganizationNestedInput
 }
 
 export type organizationUncheckedUpdateManyWithoutCreatorInput = {
@@ -643,9 +739,10 @@ export type organizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   createdBy?: boolean
   createdAt?: boolean
   updateAt?: boolean
-  creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   members?: boolean | Prisma.organization$membersArgs<ExtArgs>
   workspaces?: boolean | Prisma.organization$workspacesArgs<ExtArgs>
+  userContext?: boolean | Prisma.organization$userContextArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -655,7 +752,7 @@ export type organizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   createdBy?: boolean
   createdAt?: boolean
   updateAt?: boolean
-  creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
 export type organizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -664,7 +761,7 @@ export type organizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   createdBy?: boolean
   createdAt?: boolean
   updateAt?: boolean
-  creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
 export type organizationSelectScalar = {
@@ -677,24 +774,26 @@ export type organizationSelectScalar = {
 
 export type organizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdBy" | "createdAt" | "updateAt", ExtArgs["result"]["organization"]>
 export type organizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   members?: boolean | Prisma.organization$membersArgs<ExtArgs>
   workspaces?: boolean | Prisma.organization$workspacesArgs<ExtArgs>
+  userContext?: boolean | Prisma.organization$userContextArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type organizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }
 export type organizationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }
 
 export type $organizationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "organization"
   objects: {
-    creator: Prisma.$UserPayload<ExtArgs>
+    creator: Prisma.$usersPayload<ExtArgs>
     members: Prisma.$organizationMemberPayload<ExtArgs>[]
     workspaces: Prisma.$workspacePayload<ExtArgs>[]
+    userContext: Prisma.$activeUserContextPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1096,9 +1195,10 @@ readonly fields: organizationFieldRefs;
  */
 export interface Prisma__organizationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  creator<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  creator<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   members<T extends Prisma.organization$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organization$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$organizationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workspaces<T extends Prisma.organization$workspacesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organization$workspacesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$workspacePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userContext<T extends Prisma.organization$userContextArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organization$userContextArgs<ExtArgs>>): Prisma.Prisma__activeUserContextClient<runtime.Types.Result.GetResult<Prisma.$activeUserContextPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1579,6 +1679,25 @@ export type organization$workspacesArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.WorkspaceScalarFieldEnum | Prisma.WorkspaceScalarFieldEnum[]
+}
+
+/**
+ * organization.userContext
+ */
+export type organization$userContextArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the activeUserContext
+   */
+  select?: Prisma.activeUserContextSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the activeUserContext
+   */
+  omit?: Prisma.activeUserContextOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.activeUserContextInclude<ExtArgs> | null
+  where?: Prisma.activeUserContextWhereInput
 }
 
 /**

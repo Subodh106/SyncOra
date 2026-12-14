@@ -58,7 +58,7 @@ export const ModelName = {
   workspaceMember: 'workspaceMember',
   Project: 'Project',
   projectMember: 'projectMember',
-  User: 'User'
+  activeUserContext: 'activeUserContext'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -158,16 +158,15 @@ export const ProjectMemberScalarFieldEnum = {
 export type ProjectMemberScalarFieldEnum = (typeof ProjectMemberScalarFieldEnum)[keyof typeof ProjectMemberScalarFieldEnum]
 
 
-export const UserScalarFieldEnum = {
+export const ActiveUserContextScalarFieldEnum = {
   id: 'id',
-  name: 'name',
-  email: 'email',
-  passwordHash: 'passwordHash',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  userId: 'userId',
+  activeOrganizationId: 'activeOrganizationId',
+  activeWorkspaceId: 'activeWorkspaceId',
+  activeProjectId: 'activeProjectId'
 } as const
 
-export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+export type ActiveUserContextScalarFieldEnum = (typeof ActiveUserContextScalarFieldEnum)[keyof typeof ActiveUserContextScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -184,4 +183,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

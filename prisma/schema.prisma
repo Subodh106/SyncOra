@@ -14,6 +14,11 @@ model users {
   passwordHash    String
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
+  createdorganizations    organization[]       @relation("OrganizationCreator")
+  organizationMemberships organizationMember[]
+  projectMemberships      projectMember[]
+  workspaceMemberships    workspaceMember[]
+  userContext activeUserContext?
 }
 
 model organization {
@@ -22,9 +27,10 @@ model organization {
   createdBy  String
   createdAt  DateTime             @default(now())
   updateAt   DateTime             @updatedAt
-  creator    User                 @relation("OrganizationCreator", fields: [createdBy], references: [id])
+  creator    users                 @relation("OrganizationCreator", fields: [createdBy], references: [id])
   members    organizationMember[]
   workspaces workspace[]
+  userContext   activeUserContext?  
 
   @@index([createdBy])
 }
@@ -37,7 +43,7 @@ model organizationMember {
   createdAt      DateTime     @default(now())
   updateAt       DateTime     @updatedAt
   organization   organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user           users         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([organizationId, userId])
   @@index([userId])
@@ -63,7 +69,7 @@ model workspaceMember {
   role        Roles     @default(MEMBER)
   createdAt   DateTime  @default(now())
   updateAt    DateTime  @updatedAt
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        users      @relation(fields: [userId], references: [id], onDelete: Cascade)
   workspace   workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
 
   @@unique([workspaceId, userId])
@@ -78,7 +84,8 @@ model Project {
   updatedAt      DateTime
   workspace      workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   projectMembers projectMember[]
-
+  userContext    activeUserContext?
+  
   @@index([workspaceId])
 }
 
@@ -90,26 +97,31 @@ model projectMember {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   projects  Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      users     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+
 
   @@unique([projectId, userId])
   @@index([userId])
 }
 
-model User {
-  id                      String               @id
-  name                    String
-  email                   String               @unique
-  passwordHash            String
-  createdAt               DateTime             @default(now())
-  updatedAt               DateTime
-  createdorganizations    organization[]       @relation("OrganizationCreator")
-  organizationMemberships organizationMember[]
-  projectMemberships      projectMember[]
-  workspaceMemberships    workspaceMember[]
-}
 
 enum Roles {
   ADMIN
   MEMBER
+}
+
+model activeUserContext{
+  id    String     @id  @default(cuid())
+  userId    String  @unique
+  activeOrganizationId    String? @unique
+  activeWorkspaceId       String?
+  activeProjectId       String? @unique
+
+  user  users @relation(fields: [userId],references: [id],onDelete: Cascade)
+
+  activeorganization  organization? @relation(fields: [activeOrganizationId],references: [id])
+  
+  activeProject     Project?   @relation(fields: [activeProjectId], references: [id])
+
 }
