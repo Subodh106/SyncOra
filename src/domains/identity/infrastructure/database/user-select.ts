@@ -8,16 +8,16 @@ export const userSelect = {
   updatedAt: true,
 } 
 
-// export type UserResponse = Prisma.UserGetPayload<{
-//   select: typeof userSelect;
-// }>;
+export type UserResponse = Prisma.usersGetPayload<{
+  select: typeof userSelect;
+}>;
 
 export const hashAndEmailSelect = {
   id:true,
   email:true,
   passwordHash:true,
-} satisfies Prisma.UserSelect
+} satisfies Prisma.usersSelect
 
-export type hashAndEmail = Prisma.UserGetPayload<{
+export type hashAndEmail = Prisma.usersGetPayload<{
   select:typeof hashAndEmailSelect
 }>

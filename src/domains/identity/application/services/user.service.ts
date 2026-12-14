@@ -1,4 +1,4 @@
-import { ApiError } from "../../../../../shared/api-error";
+import { ApiError } from "../../../../../shared/api/api-error";
 import { userResponse } from "../../domain/types/user.types";
 import { userRepository } from "../../infrastructure/persistance/user-persistance";
 import { checkPassword } from "../use-case/check-password";

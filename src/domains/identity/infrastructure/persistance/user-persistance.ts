@@ -1,7 +1,7 @@
 import { prisma } from "@/infrastructure/database/prisma";
 import { UserRepository } from "../../domain/repositories/user-repository";
 import { userResponse } from "../../domain/types/user.types";
-import { ApiError } from "../../../../../shared/api-error";
+import { ApiError } from "../../../../../shared/api/api-error";
 import { hashAndEmailSelect, userSelect } from "../database/user-select";
 
 export const userRepository:UserRepository = {
