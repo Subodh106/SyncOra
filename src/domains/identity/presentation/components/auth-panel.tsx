@@ -132,7 +132,7 @@ async function submit(event: FormEvent<HTMLFormElement>) {
             autoComplete={mode === "register" ? "new-password" : "current-password"}
             className="w-full rounded-xl border bg-background px-4 py-3 font-normal outline-none transition focus:ring-2 focus:ring-ring"
             maxLength={128}
-            minLength={mode === "register" ? 8 : undefined}
+            minLength={mode === "register" ? 3 : undefined}
             onChange={(event) => setPassword(event.target.value)}
             placeholder={mode === "register" ? "At least 8 characters" : "Your password"}
             required

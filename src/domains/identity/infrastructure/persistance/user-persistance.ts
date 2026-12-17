@@ -14,7 +14,7 @@ export const userRepository:UserRepository = {
   async findById(id:string){
     return await prisma.users.findUnique({
       where:{
-        id:id
+        id
       },
       select:userSelect
     })
@@ -22,7 +22,7 @@ export const userRepository:UserRepository = {
   async findHashByEmail(email:string){
     return await prisma.users.findUnique({
       where:{
-        email:email,
+        email
       },
       select:hashAndEmailSelect
     })
@@ -31,7 +31,7 @@ export const userRepository:UserRepository = {
       return await prisma.users.findUnique(
         {
           where:{
-            email:email
+            email
           },
           select:userSelect
         }
@@ -48,7 +48,7 @@ export const userRepository:UserRepository = {
   async deleteById(id:string){
     await prisma.users.delete({
       where:{
-        id:id
+        id
       }
     })
   }
