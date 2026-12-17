@@ -4,7 +4,6 @@ import { organizationSelect } from "../database/organization-select";
 
 export const organizationRepository:OrganizationRepository ={
     async create(data){
-        console.log(data)
         return await prisma.organization.create({
             data,
             select:organizationSelect
@@ -14,7 +13,7 @@ export const organizationRepository:OrganizationRepository ={
     async findById(id){
         return await prisma.organization.findUnique({
             where:{
-                id:id
+                id
             },
             select:organizationSelect
         })
@@ -22,12 +21,20 @@ export const organizationRepository:OrganizationRepository ={
     async findAll(){
         return await prisma.organization.findMany({select:organizationSelect});
     },
-    async findByCreated(createdBy){
+    async findByCreatedBy(createdBy){
         return await prisma.organization.findMany({
             where:{
-                createdBy:createdBy
+                createdBy
                 },
         select:organizationSelect
+        })
+    },
+    async findByOrganizationName(name) {
+        return await prisma.organization.findFirst({
+            where:{
+                name
+            },
+            select:organizationSelect
         })
     },
    async deleteAll(){
@@ -36,7 +43,7 @@ export const organizationRepository:OrganizationRepository ={
    async deleteById(id){
         await prisma.organization.delete({
             where:{
-                id:id
+                id
             }
         })
    } 
