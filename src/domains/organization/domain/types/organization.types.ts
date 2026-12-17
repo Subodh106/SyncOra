@@ -4,9 +4,9 @@ export type inputOrganization ={
 }
 
 export type organizationResponse = {
-  id : String                 
-  name : String
-  createdBy:String
+  id : string                 
+  name : string
+  createdBy:string
   createdAt:Date        
   updateAt :Date
   creator:{ 
