@@ -10,16 +10,30 @@ export const organizationMemberShipRepository:OrganizationMemberShipReporistory=
             select: organizationMemberShipSelect
         });
     },
-    findById: function (id: string): Promise<organizationMemberShipResponse> {
-        throw new Error("Function not implemented.");
+    async findById(id) {
+        return await prisma.organizationMember.findFirst({
+            where:{
+                id
+            },
+            select:organizationMemberShipSelect
+        })
     },
-    findByUserId: function (id: string): Promise<organizationMemberShipResponse> {
-        throw new Error("Function not implemented.");
+    async findByUserId(id){
+        return await prisma.organizationMember.findFirst({
+            where:{
+                userId:id
+            },
+            select:organizationMemberShipSelect
+        })
     },
-    deleteAll: function (): Promise<void> {
-        throw new Error("Function not implemented.");
+    async deleteAll(){
+        await prisma.organizationMember.deleteMany();
     },
-    deleteById: function (id: string): Promise<void> {
-        throw new Error("Function not implemented.");
-    }
+    async deleteById(id) {
+         await prisma.organizationMember.delete({
+            where:{
+                id
+            }
+        })
+    },
 }
