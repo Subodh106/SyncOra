@@ -13,5 +13,5 @@ export type organizationMemberShipResponse={
     userId:string;
     role:string
     organizationId:string;
-    organization:organizationResponse[];
+    organization:organizationResponse;
 }
