@@ -1,6 +1,5 @@
 import { ApiError } from "next/dist/server/api-utils";
 import { organizationRepository } from "../../infrastructure/persistance/organization.persistance";
-import { userRepository } from "@/domains/identity/infrastructure/persistance/user-persistance";
 import { organizationMemberShipRepository } from "../../infrastructure/persistance/organization-membership.persistance";
 
 export async function createOrganization(name:string,createdBy:string){
