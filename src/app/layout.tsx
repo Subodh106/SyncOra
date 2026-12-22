@@ -28,8 +28,8 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: "SyncOra | Sign in",
-  description: "Sign in or create a SyncOra account.",
+  title: "SyncOra | Organization",
+  description: "Organize workspaces, projects, tasks, meetings, and discussions.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
