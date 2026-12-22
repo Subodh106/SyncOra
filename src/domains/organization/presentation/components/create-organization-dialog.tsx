@@ -29,29 +29,24 @@ export function CreateOrganizationDialog({
 }: CreateOrganizationDialogProps) {
   const [name, setName] = useState("");
   const createOrganization = useCreateOrganization();
-
+  const [error,setError] = useState("");
+  
   function handleOpenChange(nextOpen: boolean) {
     onOpenChange(nextOpen);
-    if (!nextOpen) {
-      createOrganization.reset();
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    try {
+      await createOrganization.mutateAsync(name);
+      setName("");
+      handleOpenChange(false);
+    } catch (error:any) {
+      setError(
+            error?.response?.data?.message ?? "Something went wrong. Please try again."
+        );
     }
   }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    createOrganization.mutate(name.trim(), {
-      onSuccess: (response) => {
-        onCreated(response.data);
-        toast.add({ title: response.message });
-        setName("");
-        handleOpenChange(false);
-      },
-    });
-  }
-
-  const errorMessage =
-    createOrganization.error?.response?.data?.message ??
-    createOrganization.error?.message;
 
   return (
     <Dialog onOpenChange={handleOpenChange} open={open}>
@@ -78,9 +73,9 @@ export function CreateOrganizationDialog({
               value={name}
             />
           </div>
-          {errorMessage && (
+          {error && (
             <p aria-live="polite" className="text-sm text-destructive" role="alert">
-              {errorMessage}
+              {error}
             </p>
           )}
           <DialogFooter>
