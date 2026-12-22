@@ -11,7 +11,7 @@ export async function createOrganization(name:string,createdBy:string){
         throw new ApiError(409,"Organization with this name is already exist");
     }
     const isUserHaveOrganization = await organizationRepository.findByCreatedBy(createdBy);
-    if(isUserHaveOrganization){
+    if(isUserHaveOrganization.length!=0){
         throw new ApiError(409,"User can't have multiple organization");
     }
     const isUserAlreadyOrganziationMember = await organizationMemberShipRepository.findByUserId(createdBy);
