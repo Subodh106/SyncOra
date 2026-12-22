@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -81,7 +82,9 @@ export function OrganizationSidebar({
           <ChevronDown className="text-muted-foreground" size={14} />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-64">
-          <DropdownMenuLabel>Alex Morgan</DropdownMenuLabel>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Alex Morgan</DropdownMenuLabel>
+          </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setCreateOrganizationOpen(true)}>
             <Building2 />
