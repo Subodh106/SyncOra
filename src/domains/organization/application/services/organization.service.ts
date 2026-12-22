@@ -1,4 +1,4 @@
-import { ApiError } from "next/dist/server/api-utils";
+import { ApiError } from "../../../../../shared/api/api-error";
 import { organizationRepository } from "../../infrastructure/persistance/organization.persistance";
 import { organizationMemberShipRepository } from "../../infrastructure/persistance/organization-membership.persistance";
 
