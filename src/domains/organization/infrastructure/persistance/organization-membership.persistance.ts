@@ -1,6 +1,5 @@
 import { prisma } from "@/infrastructure/database/prisma";
 import { OrganizationMemberShipReporistory } from "../../domain/repository/organization-membership.repository";
-import { organizationMemberShipResponse } from "../../domain/types/organization-membership.types";
 import { organizationMemberShipSelect } from "../database/organization-membership-select";
 
 export const organizationMemberShipRepository:OrganizationMemberShipReporistory={
