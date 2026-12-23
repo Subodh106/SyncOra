@@ -192,6 +192,7 @@ export type organizationMemberWhereInput = {
   updateAt?: Prisma.DateTimeFilter<"organizationMember"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.organizationWhereInput>
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  activeUserContexts?: Prisma.ActiveUserContextListRelationFilter
 }
 
 export type organizationMemberOrderByWithRelationInput = {
@@ -203,6 +204,7 @@ export type organizationMemberOrderByWithRelationInput = {
   updateAt?: Prisma.SortOrder
   organization?: Prisma.organizationOrderByWithRelationInput
   user?: Prisma.usersOrderByWithRelationInput
+  activeUserContexts?: Prisma.activeUserContextOrderByRelationAggregateInput
 }
 
 export type organizationMemberWhereUniqueInput = Prisma.AtLeast<{
@@ -218,6 +220,7 @@ export type organizationMemberWhereUniqueInput = Prisma.AtLeast<{
   updateAt?: Prisma.DateTimeFilter<"organizationMember"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.organizationWhereInput>
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  activeUserContexts?: Prisma.ActiveUserContextListRelationFilter
 }, "id" | "organizationId_userId">
 
 export type organizationMemberOrderByWithAggregationInput = {
@@ -251,6 +254,7 @@ export type organizationMemberCreateInput = {
   updateAt?: Date | string
   organization: Prisma.organizationCreateNestedOneWithoutMembersInput
   user: Prisma.usersCreateNestedOneWithoutOrganizationMembershipsInput
+  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveOrganizationMemberShipInput
 }
 
 export type organizationMemberUncheckedCreateInput = {
@@ -260,6 +264,7 @@ export type organizationMemberUncheckedCreateInput = {
   organizationId: string
   createdAt?: Date | string
   updateAt?: Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveOrganizationMemberShipInput
 }
 
 export type organizationMemberUpdateInput = {
@@ -269,6 +274,7 @@ export type organizationMemberUpdateInput = {
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.organizationUpdateOneRequiredWithoutMembersNestedInput
   user?: Prisma.usersUpdateOneRequiredWithoutOrganizationMembershipsNestedInput
+  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveOrganizationMemberShipNestedInput
 }
 
 export type organizationMemberUncheckedUpdateInput = {
@@ -278,6 +284,7 @@ export type organizationMemberUncheckedUpdateInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveOrganizationMemberShipNestedInput
 }
 
 export type organizationMemberCreateManyInput = {
@@ -345,6 +352,11 @@ export type organizationMemberMinOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updateAt?: Prisma.SortOrder
+}
+
+export type OrganizationMemberNullableScalarRelationFilter = {
+  is?: Prisma.organizationMemberWhereInput | null
+  isNot?: Prisma.organizationMemberWhereInput | null
 }
 
 export type organizationMemberCreateNestedManyWithoutUserInput = {
@@ -435,12 +447,29 @@ export type EnumRolesFieldUpdateOperationsInput = {
   set?: $Enums.Roles
 }
 
+export type organizationMemberCreateNestedOneWithoutActiveUserContextsInput = {
+  create?: Prisma.XOR<Prisma.organizationMemberCreateWithoutActiveUserContextsInput, Prisma.organizationMemberUncheckedCreateWithoutActiveUserContextsInput>
+  connectOrCreate?: Prisma.organizationMemberCreateOrConnectWithoutActiveUserContextsInput
+  connect?: Prisma.organizationMemberWhereUniqueInput
+}
+
+export type organizationMemberUpdateOneWithoutActiveUserContextsNestedInput = {
+  create?: Prisma.XOR<Prisma.organizationMemberCreateWithoutActiveUserContextsInput, Prisma.organizationMemberUncheckedCreateWithoutActiveUserContextsInput>
+  connectOrCreate?: Prisma.organizationMemberCreateOrConnectWithoutActiveUserContextsInput
+  upsert?: Prisma.organizationMemberUpsertWithoutActiveUserContextsInput
+  disconnect?: Prisma.organizationMemberWhereInput | boolean
+  delete?: Prisma.organizationMemberWhereInput | boolean
+  connect?: Prisma.organizationMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.organizationMemberUpdateToOneWithWhereWithoutActiveUserContextsInput, Prisma.organizationMemberUpdateWithoutActiveUserContextsInput>, Prisma.organizationMemberUncheckedUpdateWithoutActiveUserContextsInput>
+}
+
 export type organizationMemberCreateWithoutUserInput = {
   id?: string
   role?: $Enums.Roles
   createdAt?: Date | string
   updateAt?: Date | string
   organization: Prisma.organizationCreateNestedOneWithoutMembersInput
+  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveOrganizationMemberShipInput
 }
 
 export type organizationMemberUncheckedCreateWithoutUserInput = {
@@ -449,6 +478,7 @@ export type organizationMemberUncheckedCreateWithoutUserInput = {
   organizationId: string
   createdAt?: Date | string
   updateAt?: Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveOrganizationMemberShipInput
 }
 
 export type organizationMemberCreateOrConnectWithoutUserInput = {
@@ -495,6 +525,7 @@ export type organizationMemberCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updateAt?: Date | string
   user: Prisma.usersCreateNestedOneWithoutOrganizationMembershipsInput
+  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveOrganizationMemberShipInput
 }
 
 export type organizationMemberUncheckedCreateWithoutOrganizationInput = {
@@ -503,6 +534,7 @@ export type organizationMemberUncheckedCreateWithoutOrganizationInput = {
   role?: $Enums.Roles
   createdAt?: Date | string
   updateAt?: Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveOrganizationMemberShipInput
 }
 
 export type organizationMemberCreateOrConnectWithoutOrganizationInput = {
@@ -531,6 +563,58 @@ export type organizationMemberUpdateManyWithWhereWithoutOrganizationInput = {
   data: Prisma.XOR<Prisma.organizationMemberUpdateManyMutationInput, Prisma.organizationMemberUncheckedUpdateManyWithoutOrganizationInput>
 }
 
+export type organizationMemberCreateWithoutActiveUserContextsInput = {
+  id?: string
+  role?: $Enums.Roles
+  createdAt?: Date | string
+  updateAt?: Date | string
+  organization: Prisma.organizationCreateNestedOneWithoutMembersInput
+  user: Prisma.usersCreateNestedOneWithoutOrganizationMembershipsInput
+}
+
+export type organizationMemberUncheckedCreateWithoutActiveUserContextsInput = {
+  id?: string
+  userId: string
+  role?: $Enums.Roles
+  organizationId: string
+  createdAt?: Date | string
+  updateAt?: Date | string
+}
+
+export type organizationMemberCreateOrConnectWithoutActiveUserContextsInput = {
+  where: Prisma.organizationMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.organizationMemberCreateWithoutActiveUserContextsInput, Prisma.organizationMemberUncheckedCreateWithoutActiveUserContextsInput>
+}
+
+export type organizationMemberUpsertWithoutActiveUserContextsInput = {
+  update: Prisma.XOR<Prisma.organizationMemberUpdateWithoutActiveUserContextsInput, Prisma.organizationMemberUncheckedUpdateWithoutActiveUserContextsInput>
+  create: Prisma.XOR<Prisma.organizationMemberCreateWithoutActiveUserContextsInput, Prisma.organizationMemberUncheckedCreateWithoutActiveUserContextsInput>
+  where?: Prisma.organizationMemberWhereInput
+}
+
+export type organizationMemberUpdateToOneWithWhereWithoutActiveUserContextsInput = {
+  where?: Prisma.organizationMemberWhereInput
+  data: Prisma.XOR<Prisma.organizationMemberUpdateWithoutActiveUserContextsInput, Prisma.organizationMemberUncheckedUpdateWithoutActiveUserContextsInput>
+}
+
+export type organizationMemberUpdateWithoutActiveUserContextsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.organizationUpdateOneRequiredWithoutMembersNestedInput
+  user?: Prisma.usersUpdateOneRequiredWithoutOrganizationMembershipsNestedInput
+}
+
+export type organizationMemberUncheckedUpdateWithoutActiveUserContextsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type organizationMemberCreateManyUserInput = {
   id?: string
   role?: $Enums.Roles
@@ -545,6 +629,7 @@ export type organizationMemberUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.organizationUpdateOneRequiredWithoutMembersNestedInput
+  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveOrganizationMemberShipNestedInput
 }
 
 export type organizationMemberUncheckedUpdateWithoutUserInput = {
@@ -553,6 +638,7 @@ export type organizationMemberUncheckedUpdateWithoutUserInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveOrganizationMemberShipNestedInput
 }
 
 export type organizationMemberUncheckedUpdateManyWithoutUserInput = {
@@ -577,6 +663,7 @@ export type organizationMemberUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.usersUpdateOneRequiredWithoutOrganizationMembershipsNestedInput
+  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveOrganizationMemberShipNestedInput
 }
 
 export type organizationMemberUncheckedUpdateWithoutOrganizationInput = {
@@ -585,6 +672,7 @@ export type organizationMemberUncheckedUpdateWithoutOrganizationInput = {
   role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveOrganizationMemberShipNestedInput
 }
 
 export type organizationMemberUncheckedUpdateManyWithoutOrganizationInput = {
@@ -596,6 +684,35 @@ export type organizationMemberUncheckedUpdateManyWithoutOrganizationInput = {
 }
 
 
+/**
+ * Count Type OrganizationMemberCountOutputType
+ */
+
+export type OrganizationMemberCountOutputType = {
+  activeUserContexts: number
+}
+
+export type OrganizationMemberCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  activeUserContexts?: boolean | OrganizationMemberCountOutputTypeCountActiveUserContextsArgs
+}
+
+/**
+ * OrganizationMemberCountOutputType without action
+ */
+export type OrganizationMemberCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationMemberCountOutputType
+   */
+  select?: Prisma.OrganizationMemberCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * OrganizationMemberCountOutputType without action
+ */
+export type OrganizationMemberCountOutputTypeCountActiveUserContextsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.activeUserContextWhereInput
+}
+
 
 export type organizationMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -606,6 +723,8 @@ export type organizationMemberSelect<ExtArgs extends runtime.Types.Extensions.In
   updateAt?: boolean
   organization?: boolean | Prisma.organizationDefaultArgs<ExtArgs>
   user?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  activeUserContexts?: boolean | Prisma.organizationMember$activeUserContextsArgs<ExtArgs>
+  _count?: boolean | Prisma.OrganizationMemberCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organizationMember"]>
 
 export type organizationMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -643,6 +762,8 @@ export type organizationMemberOmit<ExtArgs extends runtime.Types.Extensions.Inte
 export type organizationMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.organizationDefaultArgs<ExtArgs>
   user?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  activeUserContexts?: boolean | Prisma.organizationMember$activeUserContextsArgs<ExtArgs>
+  _count?: boolean | Prisma.OrganizationMemberCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type organizationMemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.organizationDefaultArgs<ExtArgs>
@@ -658,6 +779,7 @@ export type $organizationMemberPayload<ExtArgs extends runtime.Types.Extensions.
   objects: {
     organization: Prisma.$organizationPayload<ExtArgs>
     user: Prisma.$usersPayload<ExtArgs>
+    activeUserContexts: Prisma.$activeUserContextPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1062,6 +1184,7 @@ export interface Prisma__organizationMemberClient<T, Null = never, ExtArgs exten
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.organizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organizationDefaultArgs<ExtArgs>>): Prisma.Prisma__organizationClient<runtime.Types.Result.GetResult<Prisma.$organizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  activeUserContexts<T extends Prisma.organizationMember$activeUserContextsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organizationMember$activeUserContextsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$activeUserContextPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1495,6 +1618,30 @@ export type organizationMemberDeleteManyArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many organizationMembers to delete.
    */
   limit?: number
+}
+
+/**
+ * organizationMember.activeUserContexts
+ */
+export type organizationMember$activeUserContextsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the activeUserContext
+   */
+  select?: Prisma.activeUserContextSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the activeUserContext
+   */
+  omit?: Prisma.activeUserContextOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.activeUserContextInclude<ExtArgs> | null
+  where?: Prisma.activeUserContextWhereInput
+  orderBy?: Prisma.activeUserContextOrderByWithRelationInput | Prisma.activeUserContextOrderByWithRelationInput[]
+  cursor?: Prisma.activeUserContextWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ActiveUserContextScalarFieldEnum | Prisma.ActiveUserContextScalarFieldEnum[]
 }
 
 /**
