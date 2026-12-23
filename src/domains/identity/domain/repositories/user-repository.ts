@@ -8,4 +8,5 @@ export interface UserRepository{
   findAll():Promise<userResponse[]>;
   deleteAll():Promise<void>;
   deleteById(id:string):Promise<void>;
+  createActiveUserContext(userId:string):Promise<void>;
 }
