@@ -51,5 +51,12 @@ export const userRepository:UserRepository = {
         id
       }
     })
+  },
+  async createActiveUserContext(userId){
+    await prisma.activeUserContext.create({
+      data:{
+        userId
+      }
+    })
   }
 }
