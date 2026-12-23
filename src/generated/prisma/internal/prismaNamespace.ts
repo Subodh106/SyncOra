@@ -1141,7 +1141,10 @@ export const ActiveUserContextScalarFieldEnum = {
   userId: 'userId',
   activeOrganizationId: 'activeOrganizationId',
   activeWorkspaceId: 'activeWorkspaceId',
-  activeProjectId: 'activeProjectId'
+  activeProjectId: 'activeProjectId',
+  activeOrganizationMemberShipId: 'activeOrganizationMemberShipId',
+  activeWorkspaceMemberShipId: 'activeWorkspaceMemberShipId',
+  activeProjectMemberShipId: 'activeProjectMemberShipId'
 } as const
 
 export type ActiveUserContextScalarFieldEnum = (typeof ActiveUserContextScalarFieldEnum)[keyof typeof ActiveUserContextScalarFieldEnum]
