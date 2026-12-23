@@ -5,6 +5,8 @@ export const organizationMemberShipSelect = {
   userId: true,
   role: true,
   organizationId: true,
+  createdAt: true,
+  updateAt: true,
   organization: {
     select: organizationSelect,
   },
