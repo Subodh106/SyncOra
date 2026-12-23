@@ -47,6 +47,7 @@ model organizationMember {
 
   @@unique([organizationId, userId])
   @@index([userId])
+  activeUserContexts activeUserContext[]
 }
 
 model workspace {
@@ -60,6 +61,7 @@ model workspace {
   workspaceMembers workspaceMember[]
 
   @@index([organizationId])
+  activeUserContexts activeUserContext[]
 }
 
 model workspaceMember {
@@ -74,6 +76,7 @@ model workspaceMember {
 
   @@unique([workspaceId, userId])
   @@index([userId])
+  activeUserContexts activeUserContext[]
 }
 
 model Project {
@@ -103,6 +106,7 @@ model projectMember {
 
   @@unique([projectId, userId])
   @@index([userId])
+  activeUserContexts activeUserContext[]
 }
 
 
@@ -117,11 +121,18 @@ model activeUserContext{
   activeOrganizationId    String? @unique
   activeWorkspaceId       String?
   activeProjectId       String? @unique
+  activeOrganizationMemberShipId    String?
+  activeWorkspaceMemberShipId     String?
+  activeProjectMemberShipId     String? @unique
 
   user  users @relation(fields: [userId],references: [id],onDelete: Cascade)
 
   activeorganization  organization? @relation(fields: [activeOrganizationId],references: [id])
-  
+  activeworkspace   workspace?    @relation(fields: [activeWorkspaceId],references: [id])
   activeProject     Project?   @relation(fields: [activeProjectId], references: [id])
+
+  activeOrganizationMemberShip  organizationMember?   @relation(fields: [activeOrganizationMemberShipId],references: [id])
+  activeworkspaceMemberShip   workspaceMember?    @relation(fields: [activeWorkspaceMemberShipId],references: [id])
+  activeProjectMemberShip     projectMember?   @relation(fields: [activeProjectMemberShipId], references: [id])
 
 }
