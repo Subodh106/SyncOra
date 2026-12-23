@@ -192,6 +192,7 @@ export type projectMemberWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"projectMember"> | Date | string
   projects?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  activeUserContexts?: Prisma.ActiveUserContextListRelationFilter
 }
 
 export type projectMemberOrderByWithRelationInput = {
@@ -203,6 +204,7 @@ export type projectMemberOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   projects?: Prisma.ProjectOrderByWithRelationInput
   user?: Prisma.usersOrderByWithRelationInput
+  activeUserContexts?: Prisma.activeUserContextOrderByRelationAggregateInput
 }
 
 export type projectMemberWhereUniqueInput = Prisma.AtLeast<{
@@ -218,6 +220,7 @@ export type projectMemberWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"projectMember"> | Date | string
   projects?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  activeUserContexts?: Prisma.ActiveUserContextListRelationFilter
 }, "id" | "projectId_userId">
 
 export type projectMemberOrderByWithAggregationInput = {
@@ -251,6 +254,7 @@ export type projectMemberCreateInput = {
   updatedAt?: Date | string
   projects: Prisma.ProjectCreateNestedOneWithoutProjectMembersInput
   user: Prisma.usersCreateNestedOneWithoutProjectMembershipsInput
+  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveProjectMemberShipInput
 }
 
 export type projectMemberUncheckedCreateInput = {
@@ -260,6 +264,7 @@ export type projectMemberUncheckedCreateInput = {
   projectId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveProjectMemberShipInput
 }
 
 export type projectMemberUpdateInput = {
@@ -269,6 +274,7 @@ export type projectMemberUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.ProjectUpdateOneRequiredWithoutProjectMembersNestedInput
   user?: Prisma.usersUpdateOneRequiredWithoutProjectMembershipsNestedInput
+  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveProjectMemberShipNestedInput
 }
 
 export type projectMemberUncheckedUpdateInput = {
@@ -278,6 +284,7 @@ export type projectMemberUncheckedUpdateInput = {
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveProjectMemberShipNestedInput
 }
 
 export type projectMemberCreateManyInput = {
@@ -345,6 +352,11 @@ export type projectMemberMinOrderByAggregateInput = {
   projectId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ProjectMemberNullableScalarRelationFilter = {
+  is?: Prisma.projectMemberWhereInput | null
+  isNot?: Prisma.projectMemberWhereInput | null
 }
 
 export type projectMemberCreateNestedManyWithoutUserInput = {
@@ -431,12 +443,29 @@ export type projectMemberUncheckedUpdateManyWithoutProjectsNestedInput = {
   deleteMany?: Prisma.projectMemberScalarWhereInput | Prisma.projectMemberScalarWhereInput[]
 }
 
+export type projectMemberCreateNestedOneWithoutActiveUserContextsInput = {
+  create?: Prisma.XOR<Prisma.projectMemberCreateWithoutActiveUserContextsInput, Prisma.projectMemberUncheckedCreateWithoutActiveUserContextsInput>
+  connectOrCreate?: Prisma.projectMemberCreateOrConnectWithoutActiveUserContextsInput
+  connect?: Prisma.projectMemberWhereUniqueInput
+}
+
+export type projectMemberUpdateOneWithoutActiveUserContextsNestedInput = {
+  create?: Prisma.XOR<Prisma.projectMemberCreateWithoutActiveUserContextsInput, Prisma.projectMemberUncheckedCreateWithoutActiveUserContextsInput>
+  connectOrCreate?: Prisma.projectMemberCreateOrConnectWithoutActiveUserContextsInput
+  upsert?: Prisma.projectMemberUpsertWithoutActiveUserContextsInput
+  disconnect?: Prisma.projectMemberWhereInput | boolean
+  delete?: Prisma.projectMemberWhereInput | boolean
+  connect?: Prisma.projectMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.projectMemberUpdateToOneWithWhereWithoutActiveUserContextsInput, Prisma.projectMemberUpdateWithoutActiveUserContextsInput>, Prisma.projectMemberUncheckedUpdateWithoutActiveUserContextsInput>
+}
+
 export type projectMemberCreateWithoutUserInput = {
   id?: string
   role?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   projects: Prisma.ProjectCreateNestedOneWithoutProjectMembersInput
+  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveProjectMemberShipInput
 }
 
 export type projectMemberUncheckedCreateWithoutUserInput = {
@@ -445,6 +474,7 @@ export type projectMemberUncheckedCreateWithoutUserInput = {
   projectId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveProjectMemberShipInput
 }
 
 export type projectMemberCreateOrConnectWithoutUserInput = {
@@ -491,6 +521,7 @@ export type projectMemberCreateWithoutProjectsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.usersCreateNestedOneWithoutProjectMembershipsInput
+  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveProjectMemberShipInput
 }
 
 export type projectMemberUncheckedCreateWithoutProjectsInput = {
@@ -499,6 +530,7 @@ export type projectMemberUncheckedCreateWithoutProjectsInput = {
   role?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveProjectMemberShipInput
 }
 
 export type projectMemberCreateOrConnectWithoutProjectsInput = {
@@ -527,6 +559,58 @@ export type projectMemberUpdateManyWithWhereWithoutProjectsInput = {
   data: Prisma.XOR<Prisma.projectMemberUpdateManyMutationInput, Prisma.projectMemberUncheckedUpdateManyWithoutProjectsInput>
 }
 
+export type projectMemberCreateWithoutActiveUserContextsInput = {
+  id?: string
+  role?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  projects: Prisma.ProjectCreateNestedOneWithoutProjectMembersInput
+  user: Prisma.usersCreateNestedOneWithoutProjectMembershipsInput
+}
+
+export type projectMemberUncheckedCreateWithoutActiveUserContextsInput = {
+  id?: string
+  userId: string
+  role?: string
+  projectId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type projectMemberCreateOrConnectWithoutActiveUserContextsInput = {
+  where: Prisma.projectMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.projectMemberCreateWithoutActiveUserContextsInput, Prisma.projectMemberUncheckedCreateWithoutActiveUserContextsInput>
+}
+
+export type projectMemberUpsertWithoutActiveUserContextsInput = {
+  update: Prisma.XOR<Prisma.projectMemberUpdateWithoutActiveUserContextsInput, Prisma.projectMemberUncheckedUpdateWithoutActiveUserContextsInput>
+  create: Prisma.XOR<Prisma.projectMemberCreateWithoutActiveUserContextsInput, Prisma.projectMemberUncheckedCreateWithoutActiveUserContextsInput>
+  where?: Prisma.projectMemberWhereInput
+}
+
+export type projectMemberUpdateToOneWithWhereWithoutActiveUserContextsInput = {
+  where?: Prisma.projectMemberWhereInput
+  data: Prisma.XOR<Prisma.projectMemberUpdateWithoutActiveUserContextsInput, Prisma.projectMemberUncheckedUpdateWithoutActiveUserContextsInput>
+}
+
+export type projectMemberUpdateWithoutActiveUserContextsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.ProjectUpdateOneRequiredWithoutProjectMembersNestedInput
+  user?: Prisma.usersUpdateOneRequiredWithoutProjectMembershipsNestedInput
+}
+
+export type projectMemberUncheckedUpdateWithoutActiveUserContextsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type projectMemberCreateManyUserInput = {
   id?: string
   role?: string
@@ -541,6 +625,7 @@ export type projectMemberUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.ProjectUpdateOneRequiredWithoutProjectMembersNestedInput
+  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveProjectMemberShipNestedInput
 }
 
 export type projectMemberUncheckedUpdateWithoutUserInput = {
@@ -549,6 +634,7 @@ export type projectMemberUncheckedUpdateWithoutUserInput = {
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveProjectMemberShipNestedInput
 }
 
 export type projectMemberUncheckedUpdateManyWithoutUserInput = {
@@ -573,6 +659,7 @@ export type projectMemberUpdateWithoutProjectsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.usersUpdateOneRequiredWithoutProjectMembershipsNestedInput
+  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveProjectMemberShipNestedInput
 }
 
 export type projectMemberUncheckedUpdateWithoutProjectsInput = {
@@ -581,6 +668,7 @@ export type projectMemberUncheckedUpdateWithoutProjectsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveProjectMemberShipNestedInput
 }
 
 export type projectMemberUncheckedUpdateManyWithoutProjectsInput = {
@@ -592,6 +680,35 @@ export type projectMemberUncheckedUpdateManyWithoutProjectsInput = {
 }
 
 
+/**
+ * Count Type ProjectMemberCountOutputType
+ */
+
+export type ProjectMemberCountOutputType = {
+  activeUserContexts: number
+}
+
+export type ProjectMemberCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  activeUserContexts?: boolean | ProjectMemberCountOutputTypeCountActiveUserContextsArgs
+}
+
+/**
+ * ProjectMemberCountOutputType without action
+ */
+export type ProjectMemberCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectMemberCountOutputType
+   */
+  select?: Prisma.ProjectMemberCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProjectMemberCountOutputType without action
+ */
+export type ProjectMemberCountOutputTypeCountActiveUserContextsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.activeUserContextWhereInput
+}
+
 
 export type projectMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -602,6 +719,8 @@ export type projectMemberSelect<ExtArgs extends runtime.Types.Extensions.Interna
   updatedAt?: boolean
   projects?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  activeUserContexts?: boolean | Prisma.projectMember$activeUserContextsArgs<ExtArgs>
+  _count?: boolean | Prisma.ProjectMemberCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectMember"]>
 
 export type projectMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -639,6 +758,8 @@ export type projectMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalA
 export type projectMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  activeUserContexts?: boolean | Prisma.projectMember$activeUserContextsArgs<ExtArgs>
+  _count?: boolean | Prisma.ProjectMemberCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type projectMemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -654,6 +775,7 @@ export type $projectMemberPayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     projects: Prisma.$ProjectPayload<ExtArgs>
     user: Prisma.$usersPayload<ExtArgs>
+    activeUserContexts: Prisma.$activeUserContextPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1058,6 +1180,7 @@ export interface Prisma__projectMemberClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   projects<T extends Prisma.ProjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  activeUserContexts<T extends Prisma.projectMember$activeUserContextsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.projectMember$activeUserContextsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$activeUserContextPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1491,6 +1614,30 @@ export type projectMemberDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many projectMembers to delete.
    */
   limit?: number
+}
+
+/**
+ * projectMember.activeUserContexts
+ */
+export type projectMember$activeUserContextsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the activeUserContext
+   */
+  select?: Prisma.activeUserContextSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the activeUserContext
+   */
+  omit?: Prisma.activeUserContextOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.activeUserContextInclude<ExtArgs> | null
+  where?: Prisma.activeUserContextWhereInput
+  orderBy?: Prisma.activeUserContextOrderByWithRelationInput | Prisma.activeUserContextOrderByWithRelationInput[]
+  cursor?: Prisma.activeUserContextWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ActiveUserContextScalarFieldEnum | Prisma.ActiveUserContextScalarFieldEnum[]
 }
 
 /**
