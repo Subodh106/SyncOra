@@ -34,5 +34,6 @@ export async function loginUser(email:string,password:string):Promise<userRespon
   if(!isPasswordCorrect){
     throw new ApiError(401,"Invalid credentails!")
   }
+  
   return isEmailExist;
 }
