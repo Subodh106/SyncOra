@@ -1,4 +1,4 @@
-import { hashAndEmail, inputUser, userResponse } from "../types/user.types";
+import { activeUserContextType, hashAndEmail, inputUser, userResponse } from "../types/user.types";
 
 export interface UserRepository{
   create (data:inputUser):Promise<userResponse>;
@@ -9,4 +9,5 @@ export interface UserRepository{
   deleteAll():Promise<void>;
   deleteById(id:string):Promise<void>;
   createActiveUserContext(userId:string):Promise<void>;
+  findActiveUserContextByUserId(userId:string):Promise<activeUserContextType|null>;
 }
