@@ -1,39 +1,11 @@
-import { ApiError } from "../../../../../shared/api/api-error";
-import { userResponse } from "../../domain/types/user.types";
-import { userRepository } from "../../infrastructure/persistance/user-persistance";
-import { checkPassword } from "../use-case/check-password";
-import hashPassword from "../use-case/hash-password";
+import { use } from "react"
+import { userRepository } from "../../infrastructure/persistance/user-persistance"
+import { ApiError } from "next/dist/server/api-utils";
 
-export async function registerUser(email: string, username: string, password: string):Promise<userResponse> {
-  if (!email || !username || !password) {
-    throw new ApiError(400, "Email, name, and password are required");
+export async function getActiveUserContext (userId:string){
+  const activeUserContext = await userRepository.findActiveUserContextByUserId(userId);
+  if(!activeUserContext){
+    throw new ApiError(404,"User context doesn't found");
   }
-
-  const isEmailExist = await userRepository.findByEmail(email);
-  if (isEmailExist) {
-    throw new ApiError(409, "Email already exists!");
-  }
-
-  const passwordHash = await hashPassword(password);
-  return await userRepository.create({ email, username, passwordHash });
-}   
-
-export async function loginUser(email:string,password:string):Promise<userResponse>{
-  if(!email || !password){
-    throw new ApiError(400,"Email , password are required");
-  }
-  const isEmailExist = await userRepository.findByEmail(email);
-  if(!isEmailExist){
-    throw new ApiError(404,"User doesn't exist!");
-  }
-  const HashByEmail = await userRepository.findHashByEmail(email);
-  if(!HashByEmail?.passwordHash){
-    throw new ApiError(400,"User is invalid!")    
-  }
-  const isPasswordCorrect = await checkPassword(password, HashByEmail.passwordHash)
-  if(!isPasswordCorrect){
-    throw new ApiError(401,"Invalid credentails!")
-  }
-  
-  return isEmailExist;
+  return activeUserContext;
 }
