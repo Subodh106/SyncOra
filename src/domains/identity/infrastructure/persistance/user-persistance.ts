@@ -1,7 +1,6 @@
 import { prisma } from "@/infrastructure/database/prisma";
 import { UserRepository } from "../../domain/repositories/user-repository";
-import { userResponse } from "../../domain/types/user.types";
-import { ApiError } from "../../../../../shared/api/api-error";
+import { activeUserContextSelect } from "../database/active-user-context-select";
 import { hashAndEmailSelect, userSelect } from "../database/user-select";
 
 export const userRepository:UserRepository = {
@@ -53,10 +52,18 @@ export const userRepository:UserRepository = {
     })
   },
   async createActiveUserContext(userId){
-    await prisma.activeUserContext.create({
-      data:{
-        userId
-      }
-    })
+    await prisma.activeUserContext.upsert({
+      where: { userId },
+      create: { userId },
+      update: {},
+    });
+  },
+  async findActiveUserContextByUserId(userId){
+    return await prisma.activeUserContext.findUnique({
+      where: {
+        userId,
+      },
+      select: activeUserContextSelect(userId),
+    });
   }
 }
