@@ -30,7 +30,6 @@ model organization {
   creator    users                 @relation("OrganizationCreator", fields: [createdBy], references: [id])
   members    organizationMember[]
   workspaces workspace[]
-  userContext   activeUserContext?  
 
   @@index([createdBy])
 }
@@ -61,7 +60,6 @@ model workspace {
   workspaceMembers workspaceMember[]
 
   @@index([organizationId])
-  activeUserContexts activeUserContext[]
 }
 
 model workspaceMember {
@@ -87,7 +85,6 @@ model Project {
   updatedAt      DateTime
   workspace      workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   projectMembers projectMember[]
-  userContext    activeUserContext?
   
   @@index([workspaceId])
 }
@@ -118,19 +115,11 @@ enum Roles {
 model activeUserContext{
   id    String     @id  @default(cuid())
   userId    String  @unique
-  activeOrganizationId    String? @unique
-  activeWorkspaceId       String?
-  activeProjectId       String? @unique
   activeOrganizationMemberShipId    String?
   activeWorkspaceMemberShipId     String?
   activeProjectMemberShipId     String? @unique
 
   user  users @relation(fields: [userId],references: [id],onDelete: Cascade)
-
-  activeorganization  organization? @relation(fields: [activeOrganizationId],references: [id])
-  activeworkspace   workspace?    @relation(fields: [activeWorkspaceId],references: [id])
-  activeProject     Project?   @relation(fields: [activeProjectId], references: [id])
-
   activeOrganizationMemberShip  organizationMember?   @relation(fields: [activeOrganizationMemberShipId],references: [id])
   activeworkspaceMemberShip   workspaceMember?    @relation(fields: [activeWorkspaceMemberShipId],references: [id])
   activeProjectMemberShip     projectMember?   @relation(fields: [activeProjectMemberShipId], references: [id])
