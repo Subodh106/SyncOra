@@ -1,5 +1,5 @@
 import { setToken } from "@/domains/identity/application/use-case/set-token";
-import { loginUser } from "@/domains/identity/application/services/user.service";
+import { loginUser } from "@/domains/identity/application/services/auth.service";
 import { issueToken } from "@/domains/identity/application/use-case/issue-token";
 import { ApiResponse } from "../../../../../shared/api/api-response";
 import { apiWrapper } from "../../../../../shared/api/api-wrapper";
