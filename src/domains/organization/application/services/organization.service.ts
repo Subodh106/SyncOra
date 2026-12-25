@@ -2,6 +2,7 @@ import { ApiError } from "../../../../../shared/api/api-error";
 import { organizationRepository } from "../../infrastructure/persistance/organization.persistance";
 import { organizationMemberShipRepository } from "../../infrastructure/persistance/organization-membership.persistance";
 import { Roles } from "@/generated/prisma/enums";
+import { userRepository } from "@/domains/identity/infrastructure/persistance/user-persistance";
 
 export async function createOrganization(name:string,createdBy:string){
     if(!name){
@@ -20,10 +21,13 @@ export async function createOrganization(name:string,createdBy:string){
         throw new ApiError(409,"User can't be in multiple organization");
     }
     const organization = await organizationRepository.create({name,createdBy});
-    await organizationMemberShipRepository.create({
+    const membership = await organizationMemberShipRepository.create({
         userId: createdBy,
         organizationId: organization.id,
         role: Roles.ADMIN,
+    });
+    await userRepository.updateActiveUserContext(createdBy, {
+        activeOrganizationMemberShipId: membership.id,
     });
     return organization;
 }
