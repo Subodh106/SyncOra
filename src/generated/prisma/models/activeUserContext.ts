@@ -27,9 +27,6 @@ export type AggregateActiveUserContext = {
 export type ActiveUserContextMinAggregateOutputType = {
   id: string | null
   userId: string | null
-  activeOrganizationId: string | null
-  activeWorkspaceId: string | null
-  activeProjectId: string | null
   activeOrganizationMemberShipId: string | null
   activeWorkspaceMemberShipId: string | null
   activeProjectMemberShipId: string | null
@@ -38,9 +35,6 @@ export type ActiveUserContextMinAggregateOutputType = {
 export type ActiveUserContextMaxAggregateOutputType = {
   id: string | null
   userId: string | null
-  activeOrganizationId: string | null
-  activeWorkspaceId: string | null
-  activeProjectId: string | null
   activeOrganizationMemberShipId: string | null
   activeWorkspaceMemberShipId: string | null
   activeProjectMemberShipId: string | null
@@ -49,9 +43,6 @@ export type ActiveUserContextMaxAggregateOutputType = {
 export type ActiveUserContextCountAggregateOutputType = {
   id: number
   userId: number
-  activeOrganizationId: number
-  activeWorkspaceId: number
-  activeProjectId: number
   activeOrganizationMemberShipId: number
   activeWorkspaceMemberShipId: number
   activeProjectMemberShipId: number
@@ -62,9 +53,6 @@ export type ActiveUserContextCountAggregateOutputType = {
 export type ActiveUserContextMinAggregateInputType = {
   id?: true
   userId?: true
-  activeOrganizationId?: true
-  activeWorkspaceId?: true
-  activeProjectId?: true
   activeOrganizationMemberShipId?: true
   activeWorkspaceMemberShipId?: true
   activeProjectMemberShipId?: true
@@ -73,9 +61,6 @@ export type ActiveUserContextMinAggregateInputType = {
 export type ActiveUserContextMaxAggregateInputType = {
   id?: true
   userId?: true
-  activeOrganizationId?: true
-  activeWorkspaceId?: true
-  activeProjectId?: true
   activeOrganizationMemberShipId?: true
   activeWorkspaceMemberShipId?: true
   activeProjectMemberShipId?: true
@@ -84,9 +69,6 @@ export type ActiveUserContextMaxAggregateInputType = {
 export type ActiveUserContextCountAggregateInputType = {
   id?: true
   userId?: true
-  activeOrganizationId?: true
-  activeWorkspaceId?: true
-  activeProjectId?: true
   activeOrganizationMemberShipId?: true
   activeWorkspaceMemberShipId?: true
   activeProjectMemberShipId?: true
@@ -168,9 +150,6 @@ export type activeUserContextGroupByArgs<ExtArgs extends runtime.Types.Extension
 export type ActiveUserContextGroupByOutputType = {
   id: string
   userId: string
-  activeOrganizationId: string | null
-  activeWorkspaceId: string | null
-  activeProjectId: string | null
   activeOrganizationMemberShipId: string | null
   activeWorkspaceMemberShipId: string | null
   activeProjectMemberShipId: string | null
@@ -200,16 +179,10 @@ export type activeUserContextWhereInput = {
   NOT?: Prisma.activeUserContextWhereInput | Prisma.activeUserContextWhereInput[]
   id?: Prisma.StringFilter<"activeUserContext"> | string
   userId?: Prisma.StringFilter<"activeUserContext"> | string
-  activeOrganizationId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
-  activeWorkspaceId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
-  activeProjectId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
   activeOrganizationMemberShipId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
   activeWorkspaceMemberShipId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
   activeProjectMemberShipId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
-  activeorganization?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.organizationWhereInput> | null
-  activeworkspace?: Prisma.XOR<Prisma.WorkspaceNullableScalarRelationFilter, Prisma.workspaceWhereInput> | null
-  activeProject?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
   activeOrganizationMemberShip?: Prisma.XOR<Prisma.OrganizationMemberNullableScalarRelationFilter, Prisma.organizationMemberWhereInput> | null
   activeworkspaceMemberShip?: Prisma.XOR<Prisma.WorkspaceMemberNullableScalarRelationFilter, Prisma.workspaceMemberWhereInput> | null
   activeProjectMemberShip?: Prisma.XOR<Prisma.ProjectMemberNullableScalarRelationFilter, Prisma.projectMemberWhereInput> | null
@@ -218,16 +191,10 @@ export type activeUserContextWhereInput = {
 export type activeUserContextOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  activeOrganizationId?: Prisma.SortOrderInput | Prisma.SortOrder
-  activeWorkspaceId?: Prisma.SortOrderInput | Prisma.SortOrder
-  activeProjectId?: Prisma.SortOrderInput | Prisma.SortOrder
   activeOrganizationMemberShipId?: Prisma.SortOrderInput | Prisma.SortOrder
   activeWorkspaceMemberShipId?: Prisma.SortOrderInput | Prisma.SortOrder
   activeProjectMemberShipId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.usersOrderByWithRelationInput
-  activeorganization?: Prisma.organizationOrderByWithRelationInput
-  activeworkspace?: Prisma.workspaceOrderByWithRelationInput
-  activeProject?: Prisma.ProjectOrderByWithRelationInput
   activeOrganizationMemberShip?: Prisma.organizationMemberOrderByWithRelationInput
   activeworkspaceMemberShip?: Prisma.workspaceMemberOrderByWithRelationInput
   activeProjectMemberShip?: Prisma.projectMemberOrderByWithRelationInput
@@ -236,30 +203,21 @@ export type activeUserContextOrderByWithRelationInput = {
 export type activeUserContextWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   userId?: string
-  activeOrganizationId?: string
-  activeProjectId?: string
   activeProjectMemberShipId?: string
   AND?: Prisma.activeUserContextWhereInput | Prisma.activeUserContextWhereInput[]
   OR?: Prisma.activeUserContextWhereInput[]
   NOT?: Prisma.activeUserContextWhereInput | Prisma.activeUserContextWhereInput[]
-  activeWorkspaceId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
   activeOrganizationMemberShipId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
   activeWorkspaceMemberShipId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
-  activeorganization?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.organizationWhereInput> | null
-  activeworkspace?: Prisma.XOR<Prisma.WorkspaceNullableScalarRelationFilter, Prisma.workspaceWhereInput> | null
-  activeProject?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
   activeOrganizationMemberShip?: Prisma.XOR<Prisma.OrganizationMemberNullableScalarRelationFilter, Prisma.organizationMemberWhereInput> | null
   activeworkspaceMemberShip?: Prisma.XOR<Prisma.WorkspaceMemberNullableScalarRelationFilter, Prisma.workspaceMemberWhereInput> | null
   activeProjectMemberShip?: Prisma.XOR<Prisma.ProjectMemberNullableScalarRelationFilter, Prisma.projectMemberWhereInput> | null
-}, "id" | "userId" | "activeOrganizationId" | "activeProjectId" | "activeProjectMemberShipId">
+}, "id" | "userId" | "activeProjectMemberShipId">
 
 export type activeUserContextOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  activeOrganizationId?: Prisma.SortOrderInput | Prisma.SortOrder
-  activeWorkspaceId?: Prisma.SortOrderInput | Prisma.SortOrder
-  activeProjectId?: Prisma.SortOrderInput | Prisma.SortOrder
   activeOrganizationMemberShipId?: Prisma.SortOrderInput | Prisma.SortOrder
   activeWorkspaceMemberShipId?: Prisma.SortOrderInput | Prisma.SortOrder
   activeProjectMemberShipId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -274,9 +232,6 @@ export type activeUserContextScalarWhereWithAggregatesInput = {
   NOT?: Prisma.activeUserContextScalarWhereWithAggregatesInput | Prisma.activeUserContextScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"activeUserContext"> | string
   userId?: Prisma.StringWithAggregatesFilter<"activeUserContext"> | string
-  activeOrganizationId?: Prisma.StringNullableWithAggregatesFilter<"activeUserContext"> | string | null
-  activeWorkspaceId?: Prisma.StringNullableWithAggregatesFilter<"activeUserContext"> | string | null
-  activeProjectId?: Prisma.StringNullableWithAggregatesFilter<"activeUserContext"> | string | null
   activeOrganizationMemberShipId?: Prisma.StringNullableWithAggregatesFilter<"activeUserContext"> | string | null
   activeWorkspaceMemberShipId?: Prisma.StringNullableWithAggregatesFilter<"activeUserContext"> | string | null
   activeProjectMemberShipId?: Prisma.StringNullableWithAggregatesFilter<"activeUserContext"> | string | null
@@ -285,9 +240,6 @@ export type activeUserContextScalarWhereWithAggregatesInput = {
 export type activeUserContextCreateInput = {
   id?: string
   user: Prisma.usersCreateNestedOneWithoutUserContextInput
-  activeorganization?: Prisma.organizationCreateNestedOneWithoutUserContextInput
-  activeworkspace?: Prisma.workspaceCreateNestedOneWithoutActiveUserContextsInput
-  activeProject?: Prisma.ProjectCreateNestedOneWithoutUserContextInput
   activeOrganizationMemberShip?: Prisma.organizationMemberCreateNestedOneWithoutActiveUserContextsInput
   activeworkspaceMemberShip?: Prisma.workspaceMemberCreateNestedOneWithoutActiveUserContextsInput
   activeProjectMemberShip?: Prisma.projectMemberCreateNestedOneWithoutActiveUserContextsInput
@@ -296,9 +248,6 @@ export type activeUserContextCreateInput = {
 export type activeUserContextUncheckedCreateInput = {
   id?: string
   userId: string
-  activeOrganizationId?: string | null
-  activeWorkspaceId?: string | null
-  activeProjectId?: string | null
   activeOrganizationMemberShipId?: string | null
   activeWorkspaceMemberShipId?: string | null
   activeProjectMemberShipId?: string | null
@@ -307,9 +256,6 @@ export type activeUserContextUncheckedCreateInput = {
 export type activeUserContextUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.usersUpdateOneRequiredWithoutUserContextNestedInput
-  activeorganization?: Prisma.organizationUpdateOneWithoutUserContextNestedInput
-  activeworkspace?: Prisma.workspaceUpdateOneWithoutActiveUserContextsNestedInput
-  activeProject?: Prisma.ProjectUpdateOneWithoutUserContextNestedInput
   activeOrganizationMemberShip?: Prisma.organizationMemberUpdateOneWithoutActiveUserContextsNestedInput
   activeworkspaceMemberShip?: Prisma.workspaceMemberUpdateOneWithoutActiveUserContextsNestedInput
   activeProjectMemberShip?: Prisma.projectMemberUpdateOneWithoutActiveUserContextsNestedInput
@@ -318,9 +264,6 @@ export type activeUserContextUpdateInput = {
 export type activeUserContextUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -329,9 +272,6 @@ export type activeUserContextUncheckedUpdateInput = {
 export type activeUserContextCreateManyInput = {
   id?: string
   userId: string
-  activeOrganizationId?: string | null
-  activeWorkspaceId?: string | null
-  activeProjectId?: string | null
   activeOrganizationMemberShipId?: string | null
   activeWorkspaceMemberShipId?: string | null
   activeProjectMemberShipId?: string | null
@@ -344,9 +284,6 @@ export type activeUserContextUpdateManyMutationInput = {
 export type activeUserContextUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -370,9 +307,6 @@ export type activeUserContextOrderByRelationAggregateInput = {
 export type activeUserContextCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  activeOrganizationId?: Prisma.SortOrder
-  activeWorkspaceId?: Prisma.SortOrder
-  activeProjectId?: Prisma.SortOrder
   activeOrganizationMemberShipId?: Prisma.SortOrder
   activeWorkspaceMemberShipId?: Prisma.SortOrder
   activeProjectMemberShipId?: Prisma.SortOrder
@@ -381,9 +315,6 @@ export type activeUserContextCountOrderByAggregateInput = {
 export type activeUserContextMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  activeOrganizationId?: Prisma.SortOrder
-  activeWorkspaceId?: Prisma.SortOrder
-  activeProjectId?: Prisma.SortOrder
   activeOrganizationMemberShipId?: Prisma.SortOrder
   activeWorkspaceMemberShipId?: Prisma.SortOrder
   activeProjectMemberShipId?: Prisma.SortOrder
@@ -392,9 +323,6 @@ export type activeUserContextMaxOrderByAggregateInput = {
 export type activeUserContextMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  activeOrganizationId?: Prisma.SortOrder
-  activeWorkspaceId?: Prisma.SortOrder
-  activeProjectId?: Prisma.SortOrder
   activeOrganizationMemberShipId?: Prisma.SortOrder
   activeWorkspaceMemberShipId?: Prisma.SortOrder
   activeProjectMemberShipId?: Prisma.SortOrder
@@ -430,38 +358,6 @@ export type activeUserContextUncheckedUpdateOneWithoutUserNestedInput = {
   delete?: Prisma.activeUserContextWhereInput | boolean
   connect?: Prisma.activeUserContextWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.activeUserContextUpdateToOneWithWhereWithoutUserInput, Prisma.activeUserContextUpdateWithoutUserInput>, Prisma.activeUserContextUncheckedUpdateWithoutUserInput>
-}
-
-export type activeUserContextCreateNestedOneWithoutActiveorganizationInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveorganizationInput, Prisma.activeUserContextUncheckedCreateWithoutActiveorganizationInput>
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveorganizationInput
-  connect?: Prisma.activeUserContextWhereUniqueInput
-}
-
-export type activeUserContextUncheckedCreateNestedOneWithoutActiveorganizationInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveorganizationInput, Prisma.activeUserContextUncheckedCreateWithoutActiveorganizationInput>
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveorganizationInput
-  connect?: Prisma.activeUserContextWhereUniqueInput
-}
-
-export type activeUserContextUpdateOneWithoutActiveorganizationNestedInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveorganizationInput, Prisma.activeUserContextUncheckedCreateWithoutActiveorganizationInput>
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveorganizationInput
-  upsert?: Prisma.activeUserContextUpsertWithoutActiveorganizationInput
-  disconnect?: Prisma.activeUserContextWhereInput | boolean
-  delete?: Prisma.activeUserContextWhereInput | boolean
-  connect?: Prisma.activeUserContextWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.activeUserContextUpdateToOneWithWhereWithoutActiveorganizationInput, Prisma.activeUserContextUpdateWithoutActiveorganizationInput>, Prisma.activeUserContextUncheckedUpdateWithoutActiveorganizationInput>
-}
-
-export type activeUserContextUncheckedUpdateOneWithoutActiveorganizationNestedInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveorganizationInput, Prisma.activeUserContextUncheckedCreateWithoutActiveorganizationInput>
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveorganizationInput
-  upsert?: Prisma.activeUserContextUpsertWithoutActiveorganizationInput
-  disconnect?: Prisma.activeUserContextWhereInput | boolean
-  delete?: Prisma.activeUserContextWhereInput | boolean
-  connect?: Prisma.activeUserContextWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.activeUserContextUpdateToOneWithWhereWithoutActiveorganizationInput, Prisma.activeUserContextUpdateWithoutActiveorganizationInput>, Prisma.activeUserContextUncheckedUpdateWithoutActiveorganizationInput>
 }
 
 export type activeUserContextCreateNestedManyWithoutActiveOrganizationMemberShipInput = {
@@ -506,48 +402,6 @@ export type activeUserContextUncheckedUpdateManyWithoutActiveOrganizationMemberS
   deleteMany?: Prisma.activeUserContextScalarWhereInput | Prisma.activeUserContextScalarWhereInput[]
 }
 
-export type activeUserContextCreateNestedManyWithoutActiveworkspaceInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveworkspaceInput, Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceInput> | Prisma.activeUserContextCreateWithoutActiveworkspaceInput[] | Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceInput[]
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveworkspaceInput | Prisma.activeUserContextCreateOrConnectWithoutActiveworkspaceInput[]
-  createMany?: Prisma.activeUserContextCreateManyActiveworkspaceInputEnvelope
-  connect?: Prisma.activeUserContextWhereUniqueInput | Prisma.activeUserContextWhereUniqueInput[]
-}
-
-export type activeUserContextUncheckedCreateNestedManyWithoutActiveworkspaceInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveworkspaceInput, Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceInput> | Prisma.activeUserContextCreateWithoutActiveworkspaceInput[] | Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceInput[]
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveworkspaceInput | Prisma.activeUserContextCreateOrConnectWithoutActiveworkspaceInput[]
-  createMany?: Prisma.activeUserContextCreateManyActiveworkspaceInputEnvelope
-  connect?: Prisma.activeUserContextWhereUniqueInput | Prisma.activeUserContextWhereUniqueInput[]
-}
-
-export type activeUserContextUpdateManyWithoutActiveworkspaceNestedInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveworkspaceInput, Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceInput> | Prisma.activeUserContextCreateWithoutActiveworkspaceInput[] | Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceInput[]
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveworkspaceInput | Prisma.activeUserContextCreateOrConnectWithoutActiveworkspaceInput[]
-  upsert?: Prisma.activeUserContextUpsertWithWhereUniqueWithoutActiveworkspaceInput | Prisma.activeUserContextUpsertWithWhereUniqueWithoutActiveworkspaceInput[]
-  createMany?: Prisma.activeUserContextCreateManyActiveworkspaceInputEnvelope
-  set?: Prisma.activeUserContextWhereUniqueInput | Prisma.activeUserContextWhereUniqueInput[]
-  disconnect?: Prisma.activeUserContextWhereUniqueInput | Prisma.activeUserContextWhereUniqueInput[]
-  delete?: Prisma.activeUserContextWhereUniqueInput | Prisma.activeUserContextWhereUniqueInput[]
-  connect?: Prisma.activeUserContextWhereUniqueInput | Prisma.activeUserContextWhereUniqueInput[]
-  update?: Prisma.activeUserContextUpdateWithWhereUniqueWithoutActiveworkspaceInput | Prisma.activeUserContextUpdateWithWhereUniqueWithoutActiveworkspaceInput[]
-  updateMany?: Prisma.activeUserContextUpdateManyWithWhereWithoutActiveworkspaceInput | Prisma.activeUserContextUpdateManyWithWhereWithoutActiveworkspaceInput[]
-  deleteMany?: Prisma.activeUserContextScalarWhereInput | Prisma.activeUserContextScalarWhereInput[]
-}
-
-export type activeUserContextUncheckedUpdateManyWithoutActiveworkspaceNestedInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveworkspaceInput, Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceInput> | Prisma.activeUserContextCreateWithoutActiveworkspaceInput[] | Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceInput[]
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveworkspaceInput | Prisma.activeUserContextCreateOrConnectWithoutActiveworkspaceInput[]
-  upsert?: Prisma.activeUserContextUpsertWithWhereUniqueWithoutActiveworkspaceInput | Prisma.activeUserContextUpsertWithWhereUniqueWithoutActiveworkspaceInput[]
-  createMany?: Prisma.activeUserContextCreateManyActiveworkspaceInputEnvelope
-  set?: Prisma.activeUserContextWhereUniqueInput | Prisma.activeUserContextWhereUniqueInput[]
-  disconnect?: Prisma.activeUserContextWhereUniqueInput | Prisma.activeUserContextWhereUniqueInput[]
-  delete?: Prisma.activeUserContextWhereUniqueInput | Prisma.activeUserContextWhereUniqueInput[]
-  connect?: Prisma.activeUserContextWhereUniqueInput | Prisma.activeUserContextWhereUniqueInput[]
-  update?: Prisma.activeUserContextUpdateWithWhereUniqueWithoutActiveworkspaceInput | Prisma.activeUserContextUpdateWithWhereUniqueWithoutActiveworkspaceInput[]
-  updateMany?: Prisma.activeUserContextUpdateManyWithWhereWithoutActiveworkspaceInput | Prisma.activeUserContextUpdateManyWithWhereWithoutActiveworkspaceInput[]
-  deleteMany?: Prisma.activeUserContextScalarWhereInput | Prisma.activeUserContextScalarWhereInput[]
-}
-
 export type activeUserContextCreateNestedManyWithoutActiveworkspaceMemberShipInput = {
   create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveworkspaceMemberShipInput, Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceMemberShipInput> | Prisma.activeUserContextCreateWithoutActiveworkspaceMemberShipInput[] | Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceMemberShipInput[]
   connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveworkspaceMemberShipInput | Prisma.activeUserContextCreateOrConnectWithoutActiveworkspaceMemberShipInput[]
@@ -588,38 +442,6 @@ export type activeUserContextUncheckedUpdateManyWithoutActiveworkspaceMemberShip
   update?: Prisma.activeUserContextUpdateWithWhereUniqueWithoutActiveworkspaceMemberShipInput | Prisma.activeUserContextUpdateWithWhereUniqueWithoutActiveworkspaceMemberShipInput[]
   updateMany?: Prisma.activeUserContextUpdateManyWithWhereWithoutActiveworkspaceMemberShipInput | Prisma.activeUserContextUpdateManyWithWhereWithoutActiveworkspaceMemberShipInput[]
   deleteMany?: Prisma.activeUserContextScalarWhereInput | Prisma.activeUserContextScalarWhereInput[]
-}
-
-export type activeUserContextCreateNestedOneWithoutActiveProjectInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveProjectInput, Prisma.activeUserContextUncheckedCreateWithoutActiveProjectInput>
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveProjectInput
-  connect?: Prisma.activeUserContextWhereUniqueInput
-}
-
-export type activeUserContextUncheckedCreateNestedOneWithoutActiveProjectInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveProjectInput, Prisma.activeUserContextUncheckedCreateWithoutActiveProjectInput>
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveProjectInput
-  connect?: Prisma.activeUserContextWhereUniqueInput
-}
-
-export type activeUserContextUpdateOneWithoutActiveProjectNestedInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveProjectInput, Prisma.activeUserContextUncheckedCreateWithoutActiveProjectInput>
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveProjectInput
-  upsert?: Prisma.activeUserContextUpsertWithoutActiveProjectInput
-  disconnect?: Prisma.activeUserContextWhereInput | boolean
-  delete?: Prisma.activeUserContextWhereInput | boolean
-  connect?: Prisma.activeUserContextWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.activeUserContextUpdateToOneWithWhereWithoutActiveProjectInput, Prisma.activeUserContextUpdateWithoutActiveProjectInput>, Prisma.activeUserContextUncheckedUpdateWithoutActiveProjectInput>
-}
-
-export type activeUserContextUncheckedUpdateOneWithoutActiveProjectNestedInput = {
-  create?: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveProjectInput, Prisma.activeUserContextUncheckedCreateWithoutActiveProjectInput>
-  connectOrCreate?: Prisma.activeUserContextCreateOrConnectWithoutActiveProjectInput
-  upsert?: Prisma.activeUserContextUpsertWithoutActiveProjectInput
-  disconnect?: Prisma.activeUserContextWhereInput | boolean
-  delete?: Prisma.activeUserContextWhereInput | boolean
-  connect?: Prisma.activeUserContextWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.activeUserContextUpdateToOneWithWhereWithoutActiveProjectInput, Prisma.activeUserContextUpdateWithoutActiveProjectInput>, Prisma.activeUserContextUncheckedUpdateWithoutActiveProjectInput>
 }
 
 export type activeUserContextCreateNestedManyWithoutActiveProjectMemberShipInput = {
@@ -670,9 +492,6 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type activeUserContextCreateWithoutUserInput = {
   id?: string
-  activeorganization?: Prisma.organizationCreateNestedOneWithoutUserContextInput
-  activeworkspace?: Prisma.workspaceCreateNestedOneWithoutActiveUserContextsInput
-  activeProject?: Prisma.ProjectCreateNestedOneWithoutUserContextInput
   activeOrganizationMemberShip?: Prisma.organizationMemberCreateNestedOneWithoutActiveUserContextsInput
   activeworkspaceMemberShip?: Prisma.workspaceMemberCreateNestedOneWithoutActiveUserContextsInput
   activeProjectMemberShip?: Prisma.projectMemberCreateNestedOneWithoutActiveUserContextsInput
@@ -680,9 +499,6 @@ export type activeUserContextCreateWithoutUserInput = {
 
 export type activeUserContextUncheckedCreateWithoutUserInput = {
   id?: string
-  activeOrganizationId?: string | null
-  activeWorkspaceId?: string | null
-  activeProjectId?: string | null
   activeOrganizationMemberShipId?: string | null
   activeWorkspaceMemberShipId?: string | null
   activeProjectMemberShipId?: string | null
@@ -706,9 +522,6 @@ export type activeUserContextUpdateToOneWithWhereWithoutUserInput = {
 
 export type activeUserContextUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  activeorganization?: Prisma.organizationUpdateOneWithoutUserContextNestedInput
-  activeworkspace?: Prisma.workspaceUpdateOneWithoutActiveUserContextsNestedInput
-  activeProject?: Prisma.ProjectUpdateOneWithoutUserContextNestedInput
   activeOrganizationMemberShip?: Prisma.organizationMemberUpdateOneWithoutActiveUserContextsNestedInput
   activeworkspaceMemberShip?: Prisma.workspaceMemberUpdateOneWithoutActiveUserContextsNestedInput
   activeProjectMemberShip?: Prisma.projectMemberUpdateOneWithoutActiveUserContextsNestedInput
@@ -716,65 +529,6 @@ export type activeUserContextUpdateWithoutUserInput = {
 
 export type activeUserContextUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type activeUserContextCreateWithoutActiveorganizationInput = {
-  id?: string
-  user: Prisma.usersCreateNestedOneWithoutUserContextInput
-  activeworkspace?: Prisma.workspaceCreateNestedOneWithoutActiveUserContextsInput
-  activeProject?: Prisma.ProjectCreateNestedOneWithoutUserContextInput
-  activeOrganizationMemberShip?: Prisma.organizationMemberCreateNestedOneWithoutActiveUserContextsInput
-  activeworkspaceMemberShip?: Prisma.workspaceMemberCreateNestedOneWithoutActiveUserContextsInput
-  activeProjectMemberShip?: Prisma.projectMemberCreateNestedOneWithoutActiveUserContextsInput
-}
-
-export type activeUserContextUncheckedCreateWithoutActiveorganizationInput = {
-  id?: string
-  userId: string
-  activeWorkspaceId?: string | null
-  activeProjectId?: string | null
-  activeOrganizationMemberShipId?: string | null
-  activeWorkspaceMemberShipId?: string | null
-  activeProjectMemberShipId?: string | null
-}
-
-export type activeUserContextCreateOrConnectWithoutActiveorganizationInput = {
-  where: Prisma.activeUserContextWhereUniqueInput
-  create: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveorganizationInput, Prisma.activeUserContextUncheckedCreateWithoutActiveorganizationInput>
-}
-
-export type activeUserContextUpsertWithoutActiveorganizationInput = {
-  update: Prisma.XOR<Prisma.activeUserContextUpdateWithoutActiveorganizationInput, Prisma.activeUserContextUncheckedUpdateWithoutActiveorganizationInput>
-  create: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveorganizationInput, Prisma.activeUserContextUncheckedCreateWithoutActiveorganizationInput>
-  where?: Prisma.activeUserContextWhereInput
-}
-
-export type activeUserContextUpdateToOneWithWhereWithoutActiveorganizationInput = {
-  where?: Prisma.activeUserContextWhereInput
-  data: Prisma.XOR<Prisma.activeUserContextUpdateWithoutActiveorganizationInput, Prisma.activeUserContextUncheckedUpdateWithoutActiveorganizationInput>
-}
-
-export type activeUserContextUpdateWithoutActiveorganizationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  user?: Prisma.usersUpdateOneRequiredWithoutUserContextNestedInput
-  activeworkspace?: Prisma.workspaceUpdateOneWithoutActiveUserContextsNestedInput
-  activeProject?: Prisma.ProjectUpdateOneWithoutUserContextNestedInput
-  activeOrganizationMemberShip?: Prisma.organizationMemberUpdateOneWithoutActiveUserContextsNestedInput
-  activeworkspaceMemberShip?: Prisma.workspaceMemberUpdateOneWithoutActiveUserContextsNestedInput
-  activeProjectMemberShip?: Prisma.projectMemberUpdateOneWithoutActiveUserContextsNestedInput
-}
-
-export type activeUserContextUncheckedUpdateWithoutActiveorganizationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -783,9 +537,6 @@ export type activeUserContextUncheckedUpdateWithoutActiveorganizationInput = {
 export type activeUserContextCreateWithoutActiveOrganizationMemberShipInput = {
   id?: string
   user: Prisma.usersCreateNestedOneWithoutUserContextInput
-  activeorganization?: Prisma.organizationCreateNestedOneWithoutUserContextInput
-  activeworkspace?: Prisma.workspaceCreateNestedOneWithoutActiveUserContextsInput
-  activeProject?: Prisma.ProjectCreateNestedOneWithoutUserContextInput
   activeworkspaceMemberShip?: Prisma.workspaceMemberCreateNestedOneWithoutActiveUserContextsInput
   activeProjectMemberShip?: Prisma.projectMemberCreateNestedOneWithoutActiveUserContextsInput
 }
@@ -793,9 +544,6 @@ export type activeUserContextCreateWithoutActiveOrganizationMemberShipInput = {
 export type activeUserContextUncheckedCreateWithoutActiveOrganizationMemberShipInput = {
   id?: string
   userId: string
-  activeOrganizationId?: string | null
-  activeWorkspaceId?: string | null
-  activeProjectId?: string | null
   activeWorkspaceMemberShipId?: string | null
   activeProjectMemberShipId?: string | null
 }
@@ -832,66 +580,14 @@ export type activeUserContextScalarWhereInput = {
   NOT?: Prisma.activeUserContextScalarWhereInput | Prisma.activeUserContextScalarWhereInput[]
   id?: Prisma.StringFilter<"activeUserContext"> | string
   userId?: Prisma.StringFilter<"activeUserContext"> | string
-  activeOrganizationId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
-  activeWorkspaceId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
-  activeProjectId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
   activeOrganizationMemberShipId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
   activeWorkspaceMemberShipId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
   activeProjectMemberShipId?: Prisma.StringNullableFilter<"activeUserContext"> | string | null
 }
 
-export type activeUserContextCreateWithoutActiveworkspaceInput = {
-  id?: string
-  user: Prisma.usersCreateNestedOneWithoutUserContextInput
-  activeorganization?: Prisma.organizationCreateNestedOneWithoutUserContextInput
-  activeProject?: Prisma.ProjectCreateNestedOneWithoutUserContextInput
-  activeOrganizationMemberShip?: Prisma.organizationMemberCreateNestedOneWithoutActiveUserContextsInput
-  activeworkspaceMemberShip?: Prisma.workspaceMemberCreateNestedOneWithoutActiveUserContextsInput
-  activeProjectMemberShip?: Prisma.projectMemberCreateNestedOneWithoutActiveUserContextsInput
-}
-
-export type activeUserContextUncheckedCreateWithoutActiveworkspaceInput = {
-  id?: string
-  userId: string
-  activeOrganizationId?: string | null
-  activeProjectId?: string | null
-  activeOrganizationMemberShipId?: string | null
-  activeWorkspaceMemberShipId?: string | null
-  activeProjectMemberShipId?: string | null
-}
-
-export type activeUserContextCreateOrConnectWithoutActiveworkspaceInput = {
-  where: Prisma.activeUserContextWhereUniqueInput
-  create: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveworkspaceInput, Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceInput>
-}
-
-export type activeUserContextCreateManyActiveworkspaceInputEnvelope = {
-  data: Prisma.activeUserContextCreateManyActiveworkspaceInput | Prisma.activeUserContextCreateManyActiveworkspaceInput[]
-  skipDuplicates?: boolean
-}
-
-export type activeUserContextUpsertWithWhereUniqueWithoutActiveworkspaceInput = {
-  where: Prisma.activeUserContextWhereUniqueInput
-  update: Prisma.XOR<Prisma.activeUserContextUpdateWithoutActiveworkspaceInput, Prisma.activeUserContextUncheckedUpdateWithoutActiveworkspaceInput>
-  create: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveworkspaceInput, Prisma.activeUserContextUncheckedCreateWithoutActiveworkspaceInput>
-}
-
-export type activeUserContextUpdateWithWhereUniqueWithoutActiveworkspaceInput = {
-  where: Prisma.activeUserContextWhereUniqueInput
-  data: Prisma.XOR<Prisma.activeUserContextUpdateWithoutActiveworkspaceInput, Prisma.activeUserContextUncheckedUpdateWithoutActiveworkspaceInput>
-}
-
-export type activeUserContextUpdateManyWithWhereWithoutActiveworkspaceInput = {
-  where: Prisma.activeUserContextScalarWhereInput
-  data: Prisma.XOR<Prisma.activeUserContextUpdateManyMutationInput, Prisma.activeUserContextUncheckedUpdateManyWithoutActiveworkspaceInput>
-}
-
 export type activeUserContextCreateWithoutActiveworkspaceMemberShipInput = {
   id?: string
   user: Prisma.usersCreateNestedOneWithoutUserContextInput
-  activeorganization?: Prisma.organizationCreateNestedOneWithoutUserContextInput
-  activeworkspace?: Prisma.workspaceCreateNestedOneWithoutActiveUserContextsInput
-  activeProject?: Prisma.ProjectCreateNestedOneWithoutUserContextInput
   activeOrganizationMemberShip?: Prisma.organizationMemberCreateNestedOneWithoutActiveUserContextsInput
   activeProjectMemberShip?: Prisma.projectMemberCreateNestedOneWithoutActiveUserContextsInput
 }
@@ -899,9 +595,6 @@ export type activeUserContextCreateWithoutActiveworkspaceMemberShipInput = {
 export type activeUserContextUncheckedCreateWithoutActiveworkspaceMemberShipInput = {
   id?: string
   userId: string
-  activeOrganizationId?: string | null
-  activeWorkspaceId?: string | null
-  activeProjectId?: string | null
   activeOrganizationMemberShipId?: string | null
   activeProjectMemberShipId?: string | null
 }
@@ -932,68 +625,9 @@ export type activeUserContextUpdateManyWithWhereWithoutActiveworkspaceMemberShip
   data: Prisma.XOR<Prisma.activeUserContextUpdateManyMutationInput, Prisma.activeUserContextUncheckedUpdateManyWithoutActiveworkspaceMemberShipInput>
 }
 
-export type activeUserContextCreateWithoutActiveProjectInput = {
-  id?: string
-  user: Prisma.usersCreateNestedOneWithoutUserContextInput
-  activeorganization?: Prisma.organizationCreateNestedOneWithoutUserContextInput
-  activeworkspace?: Prisma.workspaceCreateNestedOneWithoutActiveUserContextsInput
-  activeOrganizationMemberShip?: Prisma.organizationMemberCreateNestedOneWithoutActiveUserContextsInput
-  activeworkspaceMemberShip?: Prisma.workspaceMemberCreateNestedOneWithoutActiveUserContextsInput
-  activeProjectMemberShip?: Prisma.projectMemberCreateNestedOneWithoutActiveUserContextsInput
-}
-
-export type activeUserContextUncheckedCreateWithoutActiveProjectInput = {
-  id?: string
-  userId: string
-  activeOrganizationId?: string | null
-  activeWorkspaceId?: string | null
-  activeOrganizationMemberShipId?: string | null
-  activeWorkspaceMemberShipId?: string | null
-  activeProjectMemberShipId?: string | null
-}
-
-export type activeUserContextCreateOrConnectWithoutActiveProjectInput = {
-  where: Prisma.activeUserContextWhereUniqueInput
-  create: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveProjectInput, Prisma.activeUserContextUncheckedCreateWithoutActiveProjectInput>
-}
-
-export type activeUserContextUpsertWithoutActiveProjectInput = {
-  update: Prisma.XOR<Prisma.activeUserContextUpdateWithoutActiveProjectInput, Prisma.activeUserContextUncheckedUpdateWithoutActiveProjectInput>
-  create: Prisma.XOR<Prisma.activeUserContextCreateWithoutActiveProjectInput, Prisma.activeUserContextUncheckedCreateWithoutActiveProjectInput>
-  where?: Prisma.activeUserContextWhereInput
-}
-
-export type activeUserContextUpdateToOneWithWhereWithoutActiveProjectInput = {
-  where?: Prisma.activeUserContextWhereInput
-  data: Prisma.XOR<Prisma.activeUserContextUpdateWithoutActiveProjectInput, Prisma.activeUserContextUncheckedUpdateWithoutActiveProjectInput>
-}
-
-export type activeUserContextUpdateWithoutActiveProjectInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  user?: Prisma.usersUpdateOneRequiredWithoutUserContextNestedInput
-  activeorganization?: Prisma.organizationUpdateOneWithoutUserContextNestedInput
-  activeworkspace?: Prisma.workspaceUpdateOneWithoutActiveUserContextsNestedInput
-  activeOrganizationMemberShip?: Prisma.organizationMemberUpdateOneWithoutActiveUserContextsNestedInput
-  activeworkspaceMemberShip?: Prisma.workspaceMemberUpdateOneWithoutActiveUserContextsNestedInput
-  activeProjectMemberShip?: Prisma.projectMemberUpdateOneWithoutActiveUserContextsNestedInput
-}
-
-export type activeUserContextUncheckedUpdateWithoutActiveProjectInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
 export type activeUserContextCreateWithoutActiveProjectMemberShipInput = {
   id?: string
   user: Prisma.usersCreateNestedOneWithoutUserContextInput
-  activeorganization?: Prisma.organizationCreateNestedOneWithoutUserContextInput
-  activeworkspace?: Prisma.workspaceCreateNestedOneWithoutActiveUserContextsInput
-  activeProject?: Prisma.ProjectCreateNestedOneWithoutUserContextInput
   activeOrganizationMemberShip?: Prisma.organizationMemberCreateNestedOneWithoutActiveUserContextsInput
   activeworkspaceMemberShip?: Prisma.workspaceMemberCreateNestedOneWithoutActiveUserContextsInput
 }
@@ -1001,9 +635,6 @@ export type activeUserContextCreateWithoutActiveProjectMemberShipInput = {
 export type activeUserContextUncheckedCreateWithoutActiveProjectMemberShipInput = {
   id?: string
   userId: string
-  activeOrganizationId?: string | null
-  activeWorkspaceId?: string | null
-  activeProjectId?: string | null
   activeOrganizationMemberShipId?: string | null
   activeWorkspaceMemberShipId?: string | null
 }
@@ -1037,9 +668,6 @@ export type activeUserContextUpdateManyWithWhereWithoutActiveProjectMemberShipIn
 export type activeUserContextCreateManyActiveOrganizationMemberShipInput = {
   id?: string
   userId: string
-  activeOrganizationId?: string | null
-  activeWorkspaceId?: string | null
-  activeProjectId?: string | null
   activeWorkspaceMemberShipId?: string | null
   activeProjectMemberShipId?: string | null
 }
@@ -1047,9 +675,6 @@ export type activeUserContextCreateManyActiveOrganizationMemberShipInput = {
 export type activeUserContextUpdateWithoutActiveOrganizationMemberShipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.usersUpdateOneRequiredWithoutUserContextNestedInput
-  activeorganization?: Prisma.organizationUpdateOneWithoutUserContextNestedInput
-  activeworkspace?: Prisma.workspaceUpdateOneWithoutActiveUserContextsNestedInput
-  activeProject?: Prisma.ProjectUpdateOneWithoutUserContextNestedInput
   activeworkspaceMemberShip?: Prisma.workspaceMemberUpdateOneWithoutActiveUserContextsNestedInput
   activeProjectMemberShip?: Prisma.projectMemberUpdateOneWithoutActiveUserContextsNestedInput
 }
@@ -1057,9 +682,6 @@ export type activeUserContextUpdateWithoutActiveOrganizationMemberShipInput = {
 export type activeUserContextUncheckedUpdateWithoutActiveOrganizationMemberShipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1067,49 +689,6 @@ export type activeUserContextUncheckedUpdateWithoutActiveOrganizationMemberShipI
 export type activeUserContextUncheckedUpdateManyWithoutActiveOrganizationMemberShipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type activeUserContextCreateManyActiveworkspaceInput = {
-  id?: string
-  userId: string
-  activeOrganizationId?: string | null
-  activeProjectId?: string | null
-  activeOrganizationMemberShipId?: string | null
-  activeWorkspaceMemberShipId?: string | null
-  activeProjectMemberShipId?: string | null
-}
-
-export type activeUserContextUpdateWithoutActiveworkspaceInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  user?: Prisma.usersUpdateOneRequiredWithoutUserContextNestedInput
-  activeorganization?: Prisma.organizationUpdateOneWithoutUserContextNestedInput
-  activeProject?: Prisma.ProjectUpdateOneWithoutUserContextNestedInput
-  activeOrganizationMemberShip?: Prisma.organizationMemberUpdateOneWithoutActiveUserContextsNestedInput
-  activeworkspaceMemberShip?: Prisma.workspaceMemberUpdateOneWithoutActiveUserContextsNestedInput
-  activeProjectMemberShip?: Prisma.projectMemberUpdateOneWithoutActiveUserContextsNestedInput
-}
-
-export type activeUserContextUncheckedUpdateWithoutActiveworkspaceInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type activeUserContextUncheckedUpdateManyWithoutActiveworkspaceInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1117,9 +696,6 @@ export type activeUserContextUncheckedUpdateManyWithoutActiveworkspaceInput = {
 export type activeUserContextCreateManyActiveworkspaceMemberShipInput = {
   id?: string
   userId: string
-  activeOrganizationId?: string | null
-  activeWorkspaceId?: string | null
-  activeProjectId?: string | null
   activeOrganizationMemberShipId?: string | null
   activeProjectMemberShipId?: string | null
 }
@@ -1127,9 +703,6 @@ export type activeUserContextCreateManyActiveworkspaceMemberShipInput = {
 export type activeUserContextUpdateWithoutActiveworkspaceMemberShipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.usersUpdateOneRequiredWithoutUserContextNestedInput
-  activeorganization?: Prisma.organizationUpdateOneWithoutUserContextNestedInput
-  activeworkspace?: Prisma.workspaceUpdateOneWithoutActiveUserContextsNestedInput
-  activeProject?: Prisma.ProjectUpdateOneWithoutUserContextNestedInput
   activeOrganizationMemberShip?: Prisma.organizationMemberUpdateOneWithoutActiveUserContextsNestedInput
   activeProjectMemberShip?: Prisma.projectMemberUpdateOneWithoutActiveUserContextsNestedInput
 }
@@ -1137,9 +710,6 @@ export type activeUserContextUpdateWithoutActiveworkspaceMemberShipInput = {
 export type activeUserContextUncheckedUpdateWithoutActiveworkspaceMemberShipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1147,9 +717,6 @@ export type activeUserContextUncheckedUpdateWithoutActiveworkspaceMemberShipInpu
 export type activeUserContextUncheckedUpdateManyWithoutActiveworkspaceMemberShipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeProjectMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1157,9 +724,6 @@ export type activeUserContextUncheckedUpdateManyWithoutActiveworkspaceMemberShip
 export type activeUserContextCreateManyActiveProjectMemberShipInput = {
   id?: string
   userId: string
-  activeOrganizationId?: string | null
-  activeWorkspaceId?: string | null
-  activeProjectId?: string | null
   activeOrganizationMemberShipId?: string | null
   activeWorkspaceMemberShipId?: string | null
 }
@@ -1167,9 +731,6 @@ export type activeUserContextCreateManyActiveProjectMemberShipInput = {
 export type activeUserContextUpdateWithoutActiveProjectMemberShipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.usersUpdateOneRequiredWithoutUserContextNestedInput
-  activeorganization?: Prisma.organizationUpdateOneWithoutUserContextNestedInput
-  activeworkspace?: Prisma.workspaceUpdateOneWithoutActiveUserContextsNestedInput
-  activeProject?: Prisma.ProjectUpdateOneWithoutUserContextNestedInput
   activeOrganizationMemberShip?: Prisma.organizationMemberUpdateOneWithoutActiveUserContextsNestedInput
   activeworkspaceMemberShip?: Prisma.workspaceMemberUpdateOneWithoutActiveUserContextsNestedInput
 }
@@ -1177,9 +738,6 @@ export type activeUserContextUpdateWithoutActiveProjectMemberShipInput = {
 export type activeUserContextUncheckedUpdateWithoutActiveProjectMemberShipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1187,9 +745,6 @@ export type activeUserContextUncheckedUpdateWithoutActiveProjectMemberShipInput 
 export type activeUserContextUncheckedUpdateManyWithoutActiveProjectMemberShipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  activeOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeWorkspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeOrganizationMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeWorkspaceMemberShipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1199,16 +754,10 @@ export type activeUserContextUncheckedUpdateManyWithoutActiveProjectMemberShipIn
 export type activeUserContextSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  activeOrganizationId?: boolean
-  activeWorkspaceId?: boolean
-  activeProjectId?: boolean
   activeOrganizationMemberShipId?: boolean
   activeWorkspaceMemberShipId?: boolean
   activeProjectMemberShipId?: boolean
   user?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  activeorganization?: boolean | Prisma.activeUserContext$activeorganizationArgs<ExtArgs>
-  activeworkspace?: boolean | Prisma.activeUserContext$activeworkspaceArgs<ExtArgs>
-  activeProject?: boolean | Prisma.activeUserContext$activeProjectArgs<ExtArgs>
   activeOrganizationMemberShip?: boolean | Prisma.activeUserContext$activeOrganizationMemberShipArgs<ExtArgs>
   activeworkspaceMemberShip?: boolean | Prisma.activeUserContext$activeworkspaceMemberShipArgs<ExtArgs>
   activeProjectMemberShip?: boolean | Prisma.activeUserContext$activeProjectMemberShipArgs<ExtArgs>
@@ -1217,16 +766,10 @@ export type activeUserContextSelect<ExtArgs extends runtime.Types.Extensions.Int
 export type activeUserContextSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  activeOrganizationId?: boolean
-  activeWorkspaceId?: boolean
-  activeProjectId?: boolean
   activeOrganizationMemberShipId?: boolean
   activeWorkspaceMemberShipId?: boolean
   activeProjectMemberShipId?: boolean
   user?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  activeorganization?: boolean | Prisma.activeUserContext$activeorganizationArgs<ExtArgs>
-  activeworkspace?: boolean | Prisma.activeUserContext$activeworkspaceArgs<ExtArgs>
-  activeProject?: boolean | Prisma.activeUserContext$activeProjectArgs<ExtArgs>
   activeOrganizationMemberShip?: boolean | Prisma.activeUserContext$activeOrganizationMemberShipArgs<ExtArgs>
   activeworkspaceMemberShip?: boolean | Prisma.activeUserContext$activeworkspaceMemberShipArgs<ExtArgs>
   activeProjectMemberShip?: boolean | Prisma.activeUserContext$activeProjectMemberShipArgs<ExtArgs>
@@ -1235,16 +778,10 @@ export type activeUserContextSelectCreateManyAndReturn<ExtArgs extends runtime.T
 export type activeUserContextSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  activeOrganizationId?: boolean
-  activeWorkspaceId?: boolean
-  activeProjectId?: boolean
   activeOrganizationMemberShipId?: boolean
   activeWorkspaceMemberShipId?: boolean
   activeProjectMemberShipId?: boolean
   user?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  activeorganization?: boolean | Prisma.activeUserContext$activeorganizationArgs<ExtArgs>
-  activeworkspace?: boolean | Prisma.activeUserContext$activeworkspaceArgs<ExtArgs>
-  activeProject?: boolean | Prisma.activeUserContext$activeProjectArgs<ExtArgs>
   activeOrganizationMemberShip?: boolean | Prisma.activeUserContext$activeOrganizationMemberShipArgs<ExtArgs>
   activeworkspaceMemberShip?: boolean | Prisma.activeUserContext$activeworkspaceMemberShipArgs<ExtArgs>
   activeProjectMemberShip?: boolean | Prisma.activeUserContext$activeProjectMemberShipArgs<ExtArgs>
@@ -1253,38 +790,26 @@ export type activeUserContextSelectUpdateManyAndReturn<ExtArgs extends runtime.T
 export type activeUserContextSelectScalar = {
   id?: boolean
   userId?: boolean
-  activeOrganizationId?: boolean
-  activeWorkspaceId?: boolean
-  activeProjectId?: boolean
   activeOrganizationMemberShipId?: boolean
   activeWorkspaceMemberShipId?: boolean
   activeProjectMemberShipId?: boolean
 }
 
-export type activeUserContextOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "activeOrganizationId" | "activeWorkspaceId" | "activeProjectId" | "activeOrganizationMemberShipId" | "activeWorkspaceMemberShipId" | "activeProjectMemberShipId", ExtArgs["result"]["activeUserContext"]>
+export type activeUserContextOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "activeOrganizationMemberShipId" | "activeWorkspaceMemberShipId" | "activeProjectMemberShipId", ExtArgs["result"]["activeUserContext"]>
 export type activeUserContextInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  activeorganization?: boolean | Prisma.activeUserContext$activeorganizationArgs<ExtArgs>
-  activeworkspace?: boolean | Prisma.activeUserContext$activeworkspaceArgs<ExtArgs>
-  activeProject?: boolean | Prisma.activeUserContext$activeProjectArgs<ExtArgs>
   activeOrganizationMemberShip?: boolean | Prisma.activeUserContext$activeOrganizationMemberShipArgs<ExtArgs>
   activeworkspaceMemberShip?: boolean | Prisma.activeUserContext$activeworkspaceMemberShipArgs<ExtArgs>
   activeProjectMemberShip?: boolean | Prisma.activeUserContext$activeProjectMemberShipArgs<ExtArgs>
 }
 export type activeUserContextIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  activeorganization?: boolean | Prisma.activeUserContext$activeorganizationArgs<ExtArgs>
-  activeworkspace?: boolean | Prisma.activeUserContext$activeworkspaceArgs<ExtArgs>
-  activeProject?: boolean | Prisma.activeUserContext$activeProjectArgs<ExtArgs>
   activeOrganizationMemberShip?: boolean | Prisma.activeUserContext$activeOrganizationMemberShipArgs<ExtArgs>
   activeworkspaceMemberShip?: boolean | Prisma.activeUserContext$activeworkspaceMemberShipArgs<ExtArgs>
   activeProjectMemberShip?: boolean | Prisma.activeUserContext$activeProjectMemberShipArgs<ExtArgs>
 }
 export type activeUserContextIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  activeorganization?: boolean | Prisma.activeUserContext$activeorganizationArgs<ExtArgs>
-  activeworkspace?: boolean | Prisma.activeUserContext$activeworkspaceArgs<ExtArgs>
-  activeProject?: boolean | Prisma.activeUserContext$activeProjectArgs<ExtArgs>
   activeOrganizationMemberShip?: boolean | Prisma.activeUserContext$activeOrganizationMemberShipArgs<ExtArgs>
   activeworkspaceMemberShip?: boolean | Prisma.activeUserContext$activeworkspaceMemberShipArgs<ExtArgs>
   activeProjectMemberShip?: boolean | Prisma.activeUserContext$activeProjectMemberShipArgs<ExtArgs>
@@ -1294,9 +819,6 @@ export type $activeUserContextPayload<ExtArgs extends runtime.Types.Extensions.I
   name: "activeUserContext"
   objects: {
     user: Prisma.$usersPayload<ExtArgs>
-    activeorganization: Prisma.$organizationPayload<ExtArgs> | null
-    activeworkspace: Prisma.$workspacePayload<ExtArgs> | null
-    activeProject: Prisma.$ProjectPayload<ExtArgs> | null
     activeOrganizationMemberShip: Prisma.$organizationMemberPayload<ExtArgs> | null
     activeworkspaceMemberShip: Prisma.$workspaceMemberPayload<ExtArgs> | null
     activeProjectMemberShip: Prisma.$projectMemberPayload<ExtArgs> | null
@@ -1304,9 +826,6 @@ export type $activeUserContextPayload<ExtArgs extends runtime.Types.Extensions.I
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
-    activeOrganizationId: string | null
-    activeWorkspaceId: string | null
-    activeProjectId: string | null
     activeOrganizationMemberShipId: string | null
     activeWorkspaceMemberShipId: string | null
     activeProjectMemberShipId: string | null
@@ -1705,9 +1224,6 @@ readonly fields: activeUserContextFieldRefs;
 export interface Prisma__activeUserContextClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  activeorganization<T extends Prisma.activeUserContext$activeorganizationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.activeUserContext$activeorganizationArgs<ExtArgs>>): Prisma.Prisma__organizationClient<runtime.Types.Result.GetResult<Prisma.$organizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  activeworkspace<T extends Prisma.activeUserContext$activeworkspaceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.activeUserContext$activeworkspaceArgs<ExtArgs>>): Prisma.Prisma__workspaceClient<runtime.Types.Result.GetResult<Prisma.$workspacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  activeProject<T extends Prisma.activeUserContext$activeProjectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.activeUserContext$activeProjectArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   activeOrganizationMemberShip<T extends Prisma.activeUserContext$activeOrganizationMemberShipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.activeUserContext$activeOrganizationMemberShipArgs<ExtArgs>>): Prisma.Prisma__organizationMemberClient<runtime.Types.Result.GetResult<Prisma.$organizationMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   activeworkspaceMemberShip<T extends Prisma.activeUserContext$activeworkspaceMemberShipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.activeUserContext$activeworkspaceMemberShipArgs<ExtArgs>>): Prisma.Prisma__workspaceMemberClient<runtime.Types.Result.GetResult<Prisma.$workspaceMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   activeProjectMemberShip<T extends Prisma.activeUserContext$activeProjectMemberShipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.activeUserContext$activeProjectMemberShipArgs<ExtArgs>>): Prisma.Prisma__projectMemberClient<runtime.Types.Result.GetResult<Prisma.$projectMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1742,9 +1258,6 @@ export interface Prisma__activeUserContextClient<T, Null = never, ExtArgs extend
 export interface activeUserContextFieldRefs {
   readonly id: Prisma.FieldRef<"activeUserContext", 'String'>
   readonly userId: Prisma.FieldRef<"activeUserContext", 'String'>
-  readonly activeOrganizationId: Prisma.FieldRef<"activeUserContext", 'String'>
-  readonly activeWorkspaceId: Prisma.FieldRef<"activeUserContext", 'String'>
-  readonly activeProjectId: Prisma.FieldRef<"activeUserContext", 'String'>
   readonly activeOrganizationMemberShipId: Prisma.FieldRef<"activeUserContext", 'String'>
   readonly activeWorkspaceMemberShipId: Prisma.FieldRef<"activeUserContext", 'String'>
   readonly activeProjectMemberShipId: Prisma.FieldRef<"activeUserContext", 'String'>
@@ -2146,63 +1659,6 @@ export type activeUserContextDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many activeUserContexts to delete.
    */
   limit?: number
-}
-
-/**
- * activeUserContext.activeorganization
- */
-export type activeUserContext$activeorganizationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the organization
-   */
-  select?: Prisma.organizationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the organization
-   */
-  omit?: Prisma.organizationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.organizationInclude<ExtArgs> | null
-  where?: Prisma.organizationWhereInput
-}
-
-/**
- * activeUserContext.activeworkspace
- */
-export type activeUserContext$activeworkspaceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the workspace
-   */
-  select?: Prisma.workspaceSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the workspace
-   */
-  omit?: Prisma.workspaceOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.workspaceInclude<ExtArgs> | null
-  where?: Prisma.workspaceWhereInput
-}
-
-/**
- * activeUserContext.activeProject
- */
-export type activeUserContext$activeProjectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Project
-   */
-  select?: Prisma.ProjectSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Project
-   */
-  omit?: Prisma.ProjectOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProjectInclude<ExtArgs> | null
-  where?: Prisma.ProjectWhereInput
 }
 
 /**
