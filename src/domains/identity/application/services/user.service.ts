@@ -7,5 +7,6 @@ export async function getActiveUserContext (userId:string){
   if(!activeUserContext){
     throw new ApiError(404,"User context doesn't found");
   }
+  console.log(activeUserContext);
   return activeUserContext;
 }
