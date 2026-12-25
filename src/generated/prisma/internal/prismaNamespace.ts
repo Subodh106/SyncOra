@@ -1139,9 +1139,6 @@ export type ProjectMemberScalarFieldEnum = (typeof ProjectMemberScalarFieldEnum)
 export const ActiveUserContextScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  activeOrganizationId: 'activeOrganizationId',
-  activeWorkspaceId: 'activeWorkspaceId',
-  activeProjectId: 'activeProjectId',
   activeOrganizationMemberShipId: 'activeOrganizationMemberShipId',
   activeWorkspaceMemberShipId: 'activeWorkspaceMemberShipId',
   activeProjectMemberShipId: 'activeProjectMemberShipId'
