@@ -58,6 +58,13 @@ export const userRepository:UserRepository = {
       update: {},
     });
   },
+  async updateActiveUserContext(userId, data){
+    await prisma.activeUserContext.upsert({
+      where: { userId },
+      create: { userId, ...data },
+      update: data,
+    });
+  },
   async findActiveUserContextByUserId(userId){
     return await prisma.activeUserContext.findUnique({
       where: {
