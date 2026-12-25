@@ -55,3 +55,12 @@ export type activeUserContextType = {
 };
 
 export type activeUserContextResponse = activeUserContextType;
+
+export type activeUserContextUpdate = Partial<
+    Pick<
+        Prisma.activeUserContextGetPayload<true>,
+        "activeOrganizationMemberShipId"
+        | "activeWorkspaceMemberShipId"
+        | "activeProjectMemberShipId"
+    >
+>;
