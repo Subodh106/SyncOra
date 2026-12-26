@@ -1,4 +1,5 @@
-import { ArrowUpRight, FolderKanban } from "lucide-react";
+import { ArrowUpRight, FolderKanban, Plus } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,18 +11,28 @@ import type {
   OrganizationWorkspace,
 } from "../types/organization-ui.types";
 import { MemberAvatars } from "./member-avatars";
+import { CreateWorkspaceDialog } from "@/domains/workspace/presentation/components/create-workspace-dialog";
 
 type OrganizationOverviewProps = {
   organization: OrganizationSummary;
   onWorkspaceSelect: (workspace: OrganizationWorkspace) => void;
+  onWorkspaceCreated: (workspace: OrganizationWorkspace) => void;
 };
 
 export function OrganizationOverview({
   organization,
   onWorkspaceSelect,
+  onWorkspaceCreated,
 }: OrganizationOverviewProps) {
+  const [createWorkspaceOpen, setCreateWorkspaceOpen] = useState(false);
   return (
     <>
+      <CreateWorkspaceDialog
+        organizationId={organization.id}
+        onCreated={onWorkspaceCreated}
+        onOpenChange={setCreateWorkspaceOpen}
+        open={createWorkspaceOpen}
+      />
       <div className="mb-9">
         <p className="mb-3 text-xs text-muted-foreground">Your team workspace</p>
         <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
@@ -33,8 +44,12 @@ export function OrganizationOverview({
         </p>
       </div>
 
-      <div className="mb-3">
+      <div className="mb-3 flex items-center justify-between">
         <h2 className="text-sm font-semibold">Your workspaces</h2>
+        <Button onClick={() => setCreateWorkspaceOpen(true)} size="sm" type="button">
+          <Plus />
+          Create workspace
+        </Button>
       </div>
       {organization.workspaces.length > 0 ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

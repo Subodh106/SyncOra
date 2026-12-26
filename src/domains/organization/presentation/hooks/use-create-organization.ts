@@ -1,8 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
-import { organizationApi, type OrganizationApiResponse, type CreatedOrganization } from "../features/organization.api";
+import { organizationApi, type OrganizationApiResponse } from "../features/organization.api";
 import { organizationResponse } from "../../domain/types/organization.types";
 import { toast } from "@/components/ui/toast";
+import { userKey } from "@/domains/identity/presentation/query-keys/user.key";
 
 
 type OrganizationAxiosError = AxiosError<{ message: string }>;
@@ -23,8 +24,9 @@ export function useCreateOrganization() {
     string
   >({
     mutationFn: async(name:string)=> organizationApi.create(name) ,
-    onSuccess: ( response:OrganizationApiResponse<organizationResponse>)=>{
+    onSuccess: async ( response:OrganizationApiResponse<organizationResponse>)=>{
         toast.add({title:response.message});
+        await queryClient.invalidateQueries({ queryKey: userKey.currentUser() });
     },
     onError:(error:OrganizationAxiosError)=>{
       toast.add({title:getErrorMessage(error)});

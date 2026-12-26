@@ -8,6 +8,7 @@ import {
   ChevronRight,
   FolderKanban,
   Sparkles,
+  Plus,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -29,8 +30,12 @@ import type {
   OrganizationSummary,
   OrganizationWorkspace,
 } from "../types/organization-ui.types";
+import { CreateWorkspaceDialog } from "@/domains/workspace/presentation/components/create-workspace-dialog";
 
 type OrganizationSidebarProps = {
+  user?: {
+    username?: string;
+  };
   organizations: OrganizationSummary[];
   activeOrganizationId: string;
   expandedOrganizationId: string;
@@ -41,9 +46,11 @@ type OrganizationSidebarProps = {
   onWorkspaceSelect: (workspace: OrganizationWorkspace) => void;
   onProjectSelect: (project: OrganizationProject) => void;
   onOrganizationCreated: (organization: CreatedOrganization) => void;
+  onWorkspaceCreated: (organizationId: string, workspace: OrganizationWorkspace) => void;
 };
 
 export function OrganizationSidebar({
+  user,
   organizations,
   activeOrganizationId,
   expandedOrganizationId,
@@ -54,8 +61,10 @@ export function OrganizationSidebar({
   onWorkspaceSelect,
   onProjectSelect,
   onOrganizationCreated,
+  onWorkspaceCreated,
 }: OrganizationSidebarProps) {
   const [createOrganizationOpen, setCreateOrganizationOpen] = useState(false);
+  const [createWorkspaceOrganizationId, setCreateWorkspaceOrganizationId] = useState<string | null>(null);
 
   return (
     <aside className="flex h-full min-h-0 w-full shrink-0 flex-col bg-muted/30 md:sticky md:top-0 md:h-screen md:min-h-screen md:w-68 md:border-r">
@@ -71,7 +80,7 @@ export function OrganizationSidebar({
       <DropdownMenu>
         <DropdownMenuTrigger className="mx-3 mb-4 flex w-[calc(100%-1.5rem)] items-center gap-2.5 rounded-lg border bg-card px-3 py-2.5 text-left text-xs transition hover:bg-accent">
           <Avatar size="sm">
-            <AvatarFallback className="bg-muted text-[10px] font-semibold">AM</AvatarFallback>
+            <AvatarFallback className="bg-muted text-[10px] font-semibold">{user?.username?.charAt(0)}</AvatarFallback>
           </Avatar>
           <span className="min-w-0 flex-1">
             <span className="block truncate font-medium">Alex Morgan</span>
@@ -83,7 +92,7 @@ export function OrganizationSidebar({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-64">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Alex Morgan</DropdownMenuLabel>
+            <DropdownMenuLabel>{user?.username}</DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setCreateOrganizationOpen(true)}>
@@ -97,6 +106,14 @@ export function OrganizationSidebar({
         onOpenChange={setCreateOrganizationOpen}
         open={createOrganizationOpen}
       />
+      {createWorkspaceOrganizationId && (
+        <CreateWorkspaceDialog
+          organizationId={createWorkspaceOrganizationId}
+          onCreated={(workspace) => onWorkspaceCreated(createWorkspaceOrganizationId, workspace)}
+          onOpenChange={(open) => !open && setCreateWorkspaceOrganizationId(null)}
+          open
+        />
+      )}
       <Separator />
 
       <ScrollArea className="min-h-0 flex-1 px-3 py-4">
@@ -137,9 +154,21 @@ export function OrganizationSidebar({
 
                 {isExpanded && isActive && (
                   <div className="ml-4 mt-1 border-l pl-3">
-                    <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                      Workspaces
-                    </p>
+                    <div className="mb-2 flex items-center justify-between px-2">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                        Workspaces
+                      </p>
+                      <Button
+                        aria-label={`Create workspace in ${organization.name}`}
+                        className="text-muted-foreground"
+                        onClick={() => setCreateWorkspaceOrganizationId(organization.id)}
+                        size="icon-sm"
+                        type="button"
+                        variant="ghost"
+                      >
+                        <Plus />
+                      </Button>
+                    </div>
                     {organization.workspaces.map((workspace) => {
                       const isWorkspaceActive = workspace.id === activeWorkspaceId;
                       return (

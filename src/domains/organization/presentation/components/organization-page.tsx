@@ -21,6 +21,7 @@ import type {
   OrganizationSummary,
   OrganizationWorkspace,
 } from "../types/organization-ui.types";
+import { useGetCurrentUser } from "@/domains/identity/presentation/hooks/use-current-user";
 
 export function OrganizationPage() {
   const [organizations, setOrganizations] = useState(demoOrganizations);
@@ -29,6 +30,8 @@ export function OrganizationPage() {
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string | null>(null);
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+
+  const { data, isPending } = useGetCurrentUser();
 
   const activeOrganization =
     organizations.find((organization) => organization.id === activeOrganizationId) ??
@@ -69,6 +72,39 @@ export function OrganizationPage() {
     selectOrganization(organization);
   }
 
+  function handleWorkspaceCreated(organizationId: string, workspace: OrganizationWorkspace) {
+    setOrganizations((current) =>
+      current.map((organization) =>
+        organization.id === organizationId
+          ? { ...organization, workspaces: [...organization.workspaces, workspace] }
+          : organization,
+      ),
+    );
+    selectOrganization(organizations.find((organization) => organization.id === organizationId) ?? activeOrganization);
+    setActiveWorkspaceId(workspace.id);
+  }
+
+  function handleProjectCreated(
+    organizationId: string,
+    workspaceId: string,
+    project: OrganizationProject,
+  ) {
+    setOrganizations((current) =>
+      current.map((organization) =>
+        organization.id === organizationId
+          ? {
+              ...organization,
+              workspaces: organization.workspaces.map((workspace) =>
+                workspace.id === workspaceId
+                  ? { ...workspace, projects: [...workspace.projects, project] }
+                  : workspace,
+              ),
+            }
+          : organization,
+      ),
+    );
+  }
+
   function toggleOrganization(organization: OrganizationSummary) {
     if (organization.id === activeOrganizationId) {
       setExpandedOrganizationId((current) => current === organization.id ? "" : organization.id);
@@ -92,11 +128,20 @@ export function OrganizationPage() {
     setMobileSidebarOpen(false);
   }
 
+  if(isPending){
+    return (
+      <main className="grid min-h-screen place-items-center text-sm text-muted-foreground">
+        Loading...
+      </main>
+    );
+  }
+
   return (
     <Sheet onOpenChange={setMobileSidebarOpen} open={mobileSidebarOpen}>
       <main className="flex min-h-screen flex-col bg-background text-foreground md:flex-row">
         <div className="hidden md:block">
           <OrganizationSidebar
+            user={data?.data?.user}
             activeOrganizationId={activeOrganization.id}
             activeProjectId={activeProject?.id ?? null}
             activeWorkspaceId={activeWorkspace?.id ?? null}
@@ -105,6 +150,7 @@ export function OrganizationPage() {
             onOrganizationToggle={toggleOrganization}
             onProjectSelect={selectProject}
             onOrganizationCreated={handleOrganizationCreated}
+            onWorkspaceCreated={handleWorkspaceCreated}
             onWorkspaceSelect={selectWorkspace}
             organizations={organizations}
           />
@@ -117,6 +163,7 @@ export function OrganizationPage() {
             <SheetTitle>Organization navigation</SheetTitle>
           </SheetHeader>
           <OrganizationSidebar
+            user={data?.data?.user}
             activeOrganizationId={activeOrganization.id}
             activeProjectId={activeProject?.id ?? null}
             activeWorkspaceId={activeWorkspace?.id ?? null}
@@ -126,6 +173,10 @@ export function OrganizationPage() {
             onProjectSelect={selectProjectFromMobile}
             onOrganizationCreated={(organization) => {
               handleOrganizationCreated(organization);
+              setMobileSidebarOpen(false);
+            }}
+            onWorkspaceCreated={(organizationId, workspace) => {
+              handleWorkspaceCreated(organizationId, workspace);
               setMobileSidebarOpen(false);
             }}
             onWorkspaceSelect={selectWorkspaceFromMobile}
@@ -173,12 +224,18 @@ export function OrganizationPage() {
             ) : activeWorkspace ? (
               <WorkspaceProjects
                 onProjectSelect={selectProject}
+                onProjectCreated={(project) =>
+                  handleProjectCreated(activeOrganization.id, activeWorkspace.id, project)
+                }
                 organization={activeOrganization}
                 workspace={activeWorkspace}
               />
             ) : (
               <OrganizationOverview
                 onWorkspaceSelect={selectWorkspace}
+                onWorkspaceCreated={(workspace) =>
+                  handleWorkspaceCreated(activeOrganization.id, workspace)
+                }
                 organization={activeOrganization}
               />
             )}

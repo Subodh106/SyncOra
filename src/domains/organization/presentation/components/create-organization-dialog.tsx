@@ -38,7 +38,8 @@ export function CreateOrganizationDialog({
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     try {
-      await createOrganization.mutateAsync(name);
+      const response = await createOrganization.mutateAsync(name);
+      onCreated(response.data);
       setName("");
       handleOpenChange(false);
     } catch (error:any) {

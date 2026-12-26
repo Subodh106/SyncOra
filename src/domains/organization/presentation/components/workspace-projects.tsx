@@ -1,4 +1,5 @@
-import { ArrowUpRight, FolderKanban, ListTodo } from "lucide-react";
+import { ArrowUpRight, FolderKanban, ListTodo, Plus } from "lucide-react";
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,18 +9,28 @@ import {
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import type { OrganizationProject, OrganizationSummary, OrganizationWorkspace } from "../types/organization-ui.types";
 import { MemberAvatars } from "./member-avatars";
+import { CreateProjectDialog } from "@/domains/projects/presentation/components/create-project-dialog";
 
 export function WorkspaceProjects({
   organization,
   workspace,
   onProjectSelect,
+  onProjectCreated,
 }: {
   organization: OrganizationSummary;
   workspace: OrganizationWorkspace;
   onProjectSelect: (project: OrganizationProject) => void;
+  onProjectCreated: (project: OrganizationProject) => void;
 }) {
+  const [createProjectOpen, setCreateProjectOpen] = useState(false);
   return (
     <>
+      <CreateProjectDialog
+        onCreated={onProjectCreated}
+        onOpenChange={setCreateProjectOpen}
+        open={createProjectOpen}
+        workspaceId={workspace.id}
+      />
       <div className="mb-9">
         <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
           {organization.name} / Workspace
@@ -30,9 +41,15 @@ export function WorkspaceProjects({
 
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-sm font-semibold">Projects</h2>
-        <span className="text-[11px] text-muted-foreground">
-          {workspace.projects.length} {workspace.projects.length === 1 ? "project" : "projects"}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] text-muted-foreground">
+            {workspace.projects.length} {workspace.projects.length === 1 ? "project" : "projects"}
+          </span>
+          <Button onClick={() => setCreateProjectOpen(true)} size="sm" type="button">
+            <Plus />
+            Create project
+          </Button>
+        </div>
       </div>
 
       {workspace.projects.length > 0 ? (

@@ -28,6 +28,8 @@ export async function createOrganization(name:string,createdBy:string){
     });
     await userRepository.updateActiveUserContext(createdBy, {
         activeOrganizationMemberShipId: membership.id,
+        activeWorkspaceMemberShipId: null,
+        activeProjectMemberShipId: null,
     });
     return organization;
 }
