@@ -21,7 +21,6 @@ export function useLoginUser() {
         mutationFn: async(credentials: loginUserType) => await authApi.login(credentials),
         onSuccess: (response:authResponse) => {
             queryClient.clear();
-            queryClient.setQueryData(authKeys.currentUser(), response.data);
             toast.add({ title: response.message });
         },
         onError: (error:AuthAxiosError) => {
@@ -36,7 +35,6 @@ export function useRegisterUser() {
         mutationFn: async(credentials: registerUserType) => await authApi.register(credentials),
         onSuccess: (response:authResponse) => {
             queryClient.clear();
-            queryClient.setQueryData(authKeys.currentUser(), response.data);
             toast.add({ title: response.message });
         },
         onError: (error:AuthAxiosError) => {

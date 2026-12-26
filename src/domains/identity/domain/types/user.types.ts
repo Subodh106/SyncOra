@@ -32,26 +32,36 @@ export type registerUserType = {
 }
 
 type ActiveProjectContext = Pick<Prisma.ProjectGetPayload<true>, "id" | "name"> & {
-    projectMembers: Pick<Prisma.projectMemberGetPayload<true>, "role">[];
+    projectMembers: Pick<Prisma.projectMemberGetPayload<true>, "id" | "role">[];
 };
 
 type ActiveWorkspaceContext = Pick<Prisma.workspaceGetPayload<true>, "id" | "name"> & {
-    workspaceMembers: Pick<Prisma.workspaceMemberGetPayload<true>, "role">[];
+    workspaceMembers: Pick<Prisma.workspaceMemberGetPayload<true>, "id" | "role">[];
     projects: ActiveProjectContext[];
 };
 
-type ActiveOrganizationMembershipContext = Pick<
-    Prisma.organizationMemberGetPayload<true>,
-    "role"
-> & {
+type ActiveOrganizationMembershipContext = Pick<Prisma.organizationMemberGetPayload<true>, "id" | "role"> & {
     organization: Pick<Prisma.organizationGetPayload<true>, "id" | "name"> & {
         workspaces: ActiveWorkspaceContext[];
     };
 };
 
+type ActiveWorkspaceMembershipContext = Pick<Prisma.workspaceMemberGetPayload<true>, "id" | "role"> & {
+    workspace: Pick<Prisma.workspaceGetPayload<true>, "id" | "name" | "organizationId">;
+};
+
+type ActiveProjectMembershipContext = Pick<Prisma.projectMemberGetPayload<true>, "id" | "role"> & {
+    projects: Pick<Prisma.ProjectGetPayload<true>, "id" | "name" | "workspaceId">;
+};
+
 export type activeUserContextType = {
     user: Pick<Prisma.usersGetPayload<true>, "id" | "username" | "email">;
+    activeOrganizationMemberShipId: string | null;
+    activeWorkspaceMemberShipId: string | null;
+    activeProjectMemberShipId: string | null;
     activeOrganizationMemberShip: ActiveOrganizationMembershipContext | null;
+    activeWorkspaceMemberShip: ActiveWorkspaceMembershipContext | null;
+    activeProjectMemberShip: ActiveProjectMembershipContext | null;
 };
 
 export type activeUserContextResponse = activeUserContextType;

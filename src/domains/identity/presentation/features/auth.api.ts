@@ -9,5 +9,5 @@ export const authApi = {
     register: async (credentials: registerUserType) => {
         const response = await api.post("/auth/register", credentials);
         return response.data;
-    },
+    }
 };   

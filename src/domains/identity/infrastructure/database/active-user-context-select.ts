@@ -1,6 +1,9 @@
 import type { Prisma } from "@/generated/prisma/client";
 
 export const activeUserContextSelect = (userId: string) => ({
+    activeOrganizationMemberShipId: true,
+    activeWorkspaceMemberShipId: true,
+    activeProjectMemberShipId: true,
     user: {
         select: {
             id: true,
@@ -10,6 +13,7 @@ export const activeUserContextSelect = (userId: string) => ({
     },
     activeOrganizationMemberShip: {
         select: {
+            id: true,
             role: true,
             organization: {
                 select: {
@@ -26,7 +30,7 @@ export const activeUserContextSelect = (userId: string) => ({
                             name: true,
                             workspaceMembers: {
                                 where: { userId },
-                                select: { role: true },
+                                select: { id: true, role: true },
                             },
                             projects: {
                                 where: {
@@ -39,12 +43,38 @@ export const activeUserContextSelect = (userId: string) => ({
                                     name: true,
                                     projectMembers: {
                                         where: { userId },
-                                        select: { role: true },
+                                        select: { id: true, role: true },
                                     },
                                 },
                             },
                         },
                     },
+                },
+            },
+        },
+    },
+    activeWorkspaceMemberShip: {
+        select: {
+            id: true,
+            role: true,
+            workspace: {
+                select: {
+                    id: true,
+                    name: true,
+                    organizationId: true,
+                },
+            },
+        },
+    },
+    activeProjectMemberShip: {
+        select: {
+            id: true,
+            role: true,
+            projects: {
+                select: {
+                    id: true,
+                    name: true,
+                    workspaceId: true,
                 },
             },
         },
