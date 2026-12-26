@@ -121,7 +121,7 @@ model activeUserContext{
 
   user  users @relation(fields: [userId],references: [id],onDelete: Cascade)
   activeOrganizationMemberShip  organizationMember?   @relation(fields: [activeOrganizationMemberShipId],references: [id])
-  activeworkspaceMemberShip   workspaceMember?    @relation(fields: [activeWorkspaceMemberShipId],references: [id])
+  activeWorkspaceMemberShip   workspaceMember?    @relation(fields: [activeWorkspaceMemberShipId], references: [id])
   activeProjectMemberShip     projectMember?   @relation(fields: [activeProjectMemberShipId], references: [id])
 
 }
