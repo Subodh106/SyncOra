@@ -1,3 +1,5 @@
+import { Roles } from "@/generated/prisma/enums";
+
 export type ProjectTask = {
   title: string;
   owner: string;
@@ -22,26 +24,28 @@ export type ProjectDiscussion = {
 export type OrganizationProject = {
   id: string;
   name: string;
-  description: string;
-  status: string;
-  statusColor: string;
-  tasks: ProjectTask[];
-  meetings: ProjectMeeting[];
-  discussions: ProjectDiscussion[];
+  description?: string;
+  tasks?: ProjectTask[];
+  meetings?: ProjectMeeting[];
+  discussions?: ProjectDiscussion[];
 };
 
 export type OrganizationWorkspace = {
   id: string;
   name: string;
-  description: string;
-  color: string;
+  projectMember?: MemberType
   projects: OrganizationProject[];
 };
 
 export type OrganizationSummary = {
   id: string;
   name: string;
-  initials: string;
-  color: string;
+  workspaceMember?: MemberType
   workspaces: OrganizationWorkspace[];
 };
+
+
+type MemberType = {
+  id:string;
+  role:Roles
+}
