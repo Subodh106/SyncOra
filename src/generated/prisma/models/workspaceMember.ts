@@ -254,7 +254,7 @@ export type workspaceMemberCreateInput = {
   updateAt?: Date | string
   user: Prisma.usersCreateNestedOneWithoutWorkspaceMembershipsInput
   workspace: Prisma.workspaceCreateNestedOneWithoutWorkspaceMembersInput
-  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveworkspaceMemberShipInput
+  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveWorkspaceMemberShipInput
 }
 
 export type workspaceMemberUncheckedCreateInput = {
@@ -264,7 +264,7 @@ export type workspaceMemberUncheckedCreateInput = {
   role?: $Enums.Roles
   createdAt?: Date | string
   updateAt?: Date | string
-  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveworkspaceMemberShipInput
+  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveWorkspaceMemberShipInput
 }
 
 export type workspaceMemberUpdateInput = {
@@ -274,7 +274,7 @@ export type workspaceMemberUpdateInput = {
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.usersUpdateOneRequiredWithoutWorkspaceMembershipsNestedInput
   workspace?: Prisma.workspaceUpdateOneRequiredWithoutWorkspaceMembersNestedInput
-  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveworkspaceMemberShipNestedInput
+  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveWorkspaceMemberShipNestedInput
 }
 
 export type workspaceMemberUncheckedUpdateInput = {
@@ -284,7 +284,7 @@ export type workspaceMemberUncheckedUpdateInput = {
   role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveworkspaceMemberShipNestedInput
+  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveWorkspaceMemberShipNestedInput
 }
 
 export type workspaceMemberCreateManyInput = {
@@ -465,7 +465,7 @@ export type workspaceMemberCreateWithoutUserInput = {
   createdAt?: Date | string
   updateAt?: Date | string
   workspace: Prisma.workspaceCreateNestedOneWithoutWorkspaceMembersInput
-  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveworkspaceMemberShipInput
+  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveWorkspaceMemberShipInput
 }
 
 export type workspaceMemberUncheckedCreateWithoutUserInput = {
@@ -474,7 +474,7 @@ export type workspaceMemberUncheckedCreateWithoutUserInput = {
   role?: $Enums.Roles
   createdAt?: Date | string
   updateAt?: Date | string
-  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveworkspaceMemberShipInput
+  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveWorkspaceMemberShipInput
 }
 
 export type workspaceMemberCreateOrConnectWithoutUserInput = {
@@ -521,7 +521,7 @@ export type workspaceMemberCreateWithoutWorkspaceInput = {
   createdAt?: Date | string
   updateAt?: Date | string
   user: Prisma.usersCreateNestedOneWithoutWorkspaceMembershipsInput
-  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveworkspaceMemberShipInput
+  activeUserContexts?: Prisma.activeUserContextCreateNestedManyWithoutActiveWorkspaceMemberShipInput
 }
 
 export type workspaceMemberUncheckedCreateWithoutWorkspaceInput = {
@@ -530,7 +530,7 @@ export type workspaceMemberUncheckedCreateWithoutWorkspaceInput = {
   role?: $Enums.Roles
   createdAt?: Date | string
   updateAt?: Date | string
-  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveworkspaceMemberShipInput
+  activeUserContexts?: Prisma.activeUserContextUncheckedCreateNestedManyWithoutActiveWorkspaceMemberShipInput
 }
 
 export type workspaceMemberCreateOrConnectWithoutWorkspaceInput = {
@@ -625,7 +625,7 @@ export type workspaceMemberUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.workspaceUpdateOneRequiredWithoutWorkspaceMembersNestedInput
-  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveworkspaceMemberShipNestedInput
+  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveWorkspaceMemberShipNestedInput
 }
 
 export type workspaceMemberUncheckedUpdateWithoutUserInput = {
@@ -634,7 +634,7 @@ export type workspaceMemberUncheckedUpdateWithoutUserInput = {
   role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveworkspaceMemberShipNestedInput
+  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveWorkspaceMemberShipNestedInput
 }
 
 export type workspaceMemberUncheckedUpdateManyWithoutUserInput = {
@@ -659,7 +659,7 @@ export type workspaceMemberUpdateWithoutWorkspaceInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.usersUpdateOneRequiredWithoutWorkspaceMembershipsNestedInput
-  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveworkspaceMemberShipNestedInput
+  activeUserContexts?: Prisma.activeUserContextUpdateManyWithoutActiveWorkspaceMemberShipNestedInput
 }
 
 export type workspaceMemberUncheckedUpdateWithoutWorkspaceInput = {
@@ -668,7 +668,7 @@ export type workspaceMemberUncheckedUpdateWithoutWorkspaceInput = {
   role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveworkspaceMemberShipNestedInput
+  activeUserContexts?: Prisma.activeUserContextUncheckedUpdateManyWithoutActiveWorkspaceMemberShipNestedInput
 }
 
 export type workspaceMemberUncheckedUpdateManyWithoutWorkspaceInput = {
