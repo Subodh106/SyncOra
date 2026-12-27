@@ -15,9 +15,9 @@ export type authError = {
     success:boolean
 }
 
-export type authResponse = {
+export type authResponse<T> = {
     success:boolean,
     status:number,
     message:string,
-    data:any
+    data:T
 }
