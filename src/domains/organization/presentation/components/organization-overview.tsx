@@ -1,4 +1,4 @@
-import { ArrowUpRight, FolderKanban, Plus } from "lucide-react";
+import { ArrowUpRight, FolderKanban, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,23 +10,48 @@ import type {
   OrganizationSummary,
   OrganizationWorkspace,
 } from "../types/organization-ui.types";
-import { MemberAvatars } from "./member-avatars";
+import { MemberAvatars } from "@/components/web/member-avatars";
 import { CreateWorkspaceDialog } from "@/domains/workspace/presentation/components/create-workspace-dialog";
+import { useDeleteWorkspace } from "@/domains/workspace/presentation/hooks/use-delete-workspace";
+import { DeleteConfirmationDialog } from "@/components/web/delete-confirmation-dialog";
 
 type OrganizationOverviewProps = {
   organization: OrganizationSummary;
   onWorkspaceSelect: (workspace: OrganizationWorkspace) => void;
   onWorkspaceCreated: (workspace: OrganizationWorkspace) => void;
+  onWorkspaceDeleted: (workspaceId: string) => void;
 };
 
 export function OrganizationOverview({
   organization,
   onWorkspaceSelect,
   onWorkspaceCreated,
+  onWorkspaceDeleted,
 }: OrganizationOverviewProps) {
   const [createWorkspaceOpen, setCreateWorkspaceOpen] = useState(false);
+  const [workspaceToDelete, setWorkspaceToDelete] = useState<OrganizationWorkspace | null>(null);
+  const deleteWorkspace = useDeleteWorkspace();
+
+  function confirmDeleteWorkspace() {
+    if (!workspaceToDelete) return;
+    deleteWorkspace.mutate(workspaceToDelete.id, {
+      onSuccess: () => {
+        onWorkspaceDeleted(workspaceToDelete.id);
+        setWorkspaceToDelete(null);
+      },
+    });
+  }
+
   return (
     <>
+      <DeleteConfirmationDialog
+        isPending={deleteWorkspace.isPending}
+        onConfirm={confirmDeleteWorkspace}
+        onOpenChange={(open) => !open && !deleteWorkspace.isPending && setWorkspaceToDelete(null)}
+        open={workspaceToDelete !== null}
+        resource="workspace"
+        resourceName={workspaceToDelete?.name ?? ""}
+      />
       <CreateWorkspaceDialog
         organizationId={organization.id}
         onCreated={onWorkspaceCreated}
@@ -54,7 +79,17 @@ export function OrganizationOverview({
       {organization.workspaces.length > 0 ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {organization.workspaces.map((workspace) => (
-            <Card className="p-0" key={workspace.id}>
+            <Card className="relative p-0" key={workspace.id}>
+              <Button
+                aria-label={`Delete workspace ${workspace.name}`}
+                className="absolute right-3 top-3 z-10 text-muted-foreground hover:text-destructive"
+                onClick={() => setWorkspaceToDelete(workspace)}
+                size="icon-sm"
+                type="button"
+                variant="ghost"
+              >
+                <Trash2 />
+              </Button>
               <Button
                 className="group h-auto w-full flex-col items-stretch whitespace-normal p-4 text-left hover:bg-transparent"
                 onClick={() => onWorkspaceSelect(workspace)}
@@ -62,15 +97,12 @@ export function OrganizationOverview({
                 variant="ghost"
               >
                 <div className="mb-6 flex w-full items-start justify-between">
-                  <span className={`grid size-10 place-items-center rounded-lg ${workspace.color}`}>
+                  <span className={`grid size-10 place-items-center rounded-lg `}>
                     <FolderKanban size={18} strokeWidth={1.7} />
                   </span>
                   <ArrowUpRight className="text-muted-foreground transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </div>
                 <span className="text-sm font-semibold">{workspace.name}</span>
-                <span className="mt-1.5 min-h-10 text-xs leading-5 text-muted-foreground">
-                  {workspace.description}
-                </span>
                 <CardContent className="mt-4 flex w-full items-center justify-between border-t px-0 pt-3 pb-0">
                   <span className="text-[11px] text-muted-foreground">
                     {workspace.projects.length} {workspace.projects.length === 1 ? "project" : "projects"}

@@ -31,11 +31,10 @@ import type {
   OrganizationWorkspace,
 } from "../types/organization-ui.types";
 import { CreateWorkspaceDialog } from "@/domains/workspace/presentation/components/create-workspace-dialog";
+import { activeUserContextType } from "@/domains/identity/domain/types/user.types";
 
 type OrganizationSidebarProps = {
-  user?: {
-    username?: string;
-  };
+  data: activeUserContextType,
   organizations: OrganizationSummary[];
   activeOrganizationId: string;
   expandedOrganizationId: string;
@@ -50,7 +49,7 @@ type OrganizationSidebarProps = {
 };
 
 export function OrganizationSidebar({
-  user,
+  data,
   organizations,
   activeOrganizationId,
   expandedOrganizationId,
@@ -65,6 +64,8 @@ export function OrganizationSidebar({
 }: OrganizationSidebarProps) {
   const [createOrganizationOpen, setCreateOrganizationOpen] = useState(false);
   const [createWorkspaceOrganizationId, setCreateWorkspaceOrganizationId] = useState<string | null>(null);
+  const username = data.user.username;
+  const userInitial = username.trim().charAt(0).toUpperCase() || "U";
 
   return (
     <aside className="flex h-full min-h-0 w-full shrink-0 flex-col bg-muted/30 md:sticky md:top-0 md:h-screen md:min-h-screen md:w-68 md:border-r">
@@ -80,10 +81,10 @@ export function OrganizationSidebar({
       <DropdownMenu>
         <DropdownMenuTrigger className="mx-3 mb-4 flex w-[calc(100%-1.5rem)] items-center gap-2.5 rounded-lg border bg-card px-3 py-2.5 text-left text-xs transition hover:bg-accent">
           <Avatar size="sm">
-            <AvatarFallback className="bg-muted text-[10px] font-semibold">{user?.username?.charAt(0)}</AvatarFallback>
+            <AvatarFallback className="bg-muted text-[10px] font-semibold">{userInitial}</AvatarFallback>
           </Avatar>
           <span className="min-w-0 flex-1">
-            <span className="block truncate font-medium">Alex Morgan</span>
+            <span className="block truncate font-medium">{username}</span>
             <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">
               Personal workspace
             </span>
@@ -92,7 +93,7 @@ export function OrganizationSidebar({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-64">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>{user?.username}</DropdownMenuLabel>
+            <DropdownMenuLabel>{username}</DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setCreateOrganizationOpen(true)}>
@@ -143,8 +144,8 @@ export function OrganizationSidebar({
                     type="button"
                     variant="ghost"
                   >
-                    <span className={`grid size-6 shrink-0 place-items-center rounded-md text-[10px] font-semibold text-white ${organization.color}`}>
-                      {organization.initials}
+                    <span className={`grid size-6 shrink-0 place-items-center rounded-md text-[10px] font-semibold bg-green-400 text-white`}>
+                      {organization.name.charAt(0)}
                     </span>
                     <span className={`truncate text-xs ${isActive ? "font-semibold" : "font-medium"}`}>
                       {organization.name}
@@ -174,14 +175,13 @@ export function OrganizationSidebar({
                       return (
                         <div key={workspace.id}>
                           <Button
-                            className={`mb-0.5 w-full justify-start gap-2 px-2 text-left ${
-                              isWorkspaceActive ? "bg-card font-medium shadow-sm" : "text-muted-foreground"
-                            }`}
+                            className={`mb-0.5 w-full justify-start gap-2 px-2 text-left ${isWorkspaceActive ? "bg-card font-medium shadow-sm" : "text-muted-foreground"
+                              }`}
                             onClick={() => onWorkspaceSelect(workspace)}
                             type="button"
                             variant="ghost"
                           >
-                            <FolderKanban className={workspace.color.split(" ")[1]} />
+                            <FolderKanban className="" />
                             <span className="truncate text-xs">{workspace.name}</span>
                             <span className="ml-auto text-[10px] text-muted-foreground">
                               {workspace.projects.length}
@@ -191,17 +191,16 @@ export function OrganizationSidebar({
                             <div className="mb-2 ml-4 mt-1 space-y-0.5 border-l pl-3">
                               {workspace.projects.map((project) => (
                                 <Button
-                                  className={`h-7 w-full justify-start gap-2 px-2 text-[11px] ${
-                                    activeProjectId === project.id
+                                  className={`h-7 w-full justify-start gap-2 px-2 text-[11px] ${activeProjectId === project.id
                                       ? "bg-accent font-medium"
                                       : "text-muted-foreground"
-                                  }`}
+                                    }`}
                                   key={project.id}
                                   onClick={() => onProjectSelect(project)}
                                   type="button"
                                   variant="ghost"
                                 >
-                                  <span className={`size-2 rounded-sm ${project.statusColor.split(" ")[0]}`} />
+                                  <span className={`size-2 rounded-sm   `} />
                                   <span className="truncate">{project.name}</span>
                                 </Button>
                               ))}
