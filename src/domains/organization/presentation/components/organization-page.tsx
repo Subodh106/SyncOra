@@ -20,7 +20,7 @@ import type {
   OrganizationSummary,
   OrganizationWorkspace,
 } from "../types/organization-ui.types";
-import { useGetCurrentUser } from "@/domains/identity/presentation/hooks/use-current-user";
+import { useGetCurrentUser } from "@/domains/identity/presentation/hooks/queryHooks/use-current-user";
 
 export function OrganizationPage() {
   const [organizations, setOrganizations] = useState<OrganizationSummary[]>([]);
@@ -34,6 +34,7 @@ export function OrganizationPage() {
 
   const { data, isPending } = useGetCurrentUser();
 
+  console.log(data?.data?.activeOrganizationMemberShip)
   const backendOrganization = data?.data.activeOrganizationMemberShip?.organization;
   const backendOrganizations: OrganizationSummary[] = backendOrganization
     ? [{
