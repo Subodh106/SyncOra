@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
-import { loginUserType, registerUserType } from "../../domain/types/user.types";
+import { loginUserType, registerUserType, userResponse } from "../../domain/types/user.types";
 import { authApi } from "../features/auth.api";
 import { authKeys } from "../query-keys/auth.key";
 import { toast } from "@/components/ui/toast";
@@ -17,9 +17,9 @@ function getErrorMessage(error: unknown): string {
 
 export function useLoginUser() {
     const queryClient = useQueryClient();
-    return useMutation<authResponse, AuthAxiosError, loginUserType>({
+    return useMutation<authResponse<userResponse>, AuthAxiosError, loginUserType>({
         mutationFn: async(credentials: loginUserType) => await authApi.login(credentials),
-        onSuccess: (response:authResponse) => {
+        onSuccess: (response:authResponse<userResponse>) => {
             queryClient.clear();
             toast.add({ title: response.message });
         },
@@ -31,9 +31,9 @@ export function useLoginUser() {
 
 export function useRegisterUser() {
     const queryClient = useQueryClient();
-    return useMutation<authResponse, AuthAxiosError, registerUserType>({
+    return useMutation<authResponse<userResponse>, AuthAxiosError, registerUserType>({
         mutationFn: async(credentials: registerUserType) => await authApi.register(credentials),
-        onSuccess: (response:authResponse) => {
+        onSuccess: (response:authResponse<userResponse>) => {
             queryClient.clear();
             toast.add({ title: response.message });
         },
