@@ -9,7 +9,7 @@ datasource db {
 
 model users {
   id    String      @id @default(cuid())
-  username    String
+  username    String  @unique
   email   String    @unique
   passwordHash    String
   createdAt   DateTime    @default(now())
