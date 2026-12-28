@@ -213,11 +213,11 @@ export type usersOrderByWithRelationInput = {
 
 export type usersWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  username?: string
   email?: string
   AND?: Prisma.usersWhereInput | Prisma.usersWhereInput[]
   OR?: Prisma.usersWhereInput[]
   NOT?: Prisma.usersWhereInput | Prisma.usersWhereInput[]
-  username?: Prisma.StringFilter<"users"> | string
   passwordHash?: Prisma.StringFilter<"users"> | string
   createdAt?: Prisma.DateTimeFilter<"users"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"users"> | Date | string
@@ -226,7 +226,7 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   projectMemberships?: Prisma.ProjectMemberListRelationFilter
   workspaceMemberships?: Prisma.WorkspaceMemberListRelationFilter
   userContext?: Prisma.XOR<Prisma.ActiveUserContextNullableScalarRelationFilter, Prisma.activeUserContextWhereInput> | null
-}, "id" | "email">
+}, "id" | "username" | "email">
 
 export type usersOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
