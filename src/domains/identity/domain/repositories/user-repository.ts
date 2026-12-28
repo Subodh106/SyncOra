@@ -11,7 +11,7 @@ export interface UserRepository{
   findById(id:string):Promise<userResponse|null>;
   findByEmail(email:string):Promise<userResponse|null>;
   findHashByEmail(email:string):Promise<hashAndEmail|null>
-  findAll():Promise<userResponse[]>;
+  findAll(search:string|null):Promise<userResponse[]>;
   deleteAll():Promise<void>;
   deleteById(id:string):Promise<void>;
   createActiveUserContext(userId:string):Promise<void>;
