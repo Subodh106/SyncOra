@@ -36,8 +36,11 @@ export const userRepository:UserRepository = {
         }
       )
   },
-  async findAll(){
+  async findAll(search){
     return await prisma.users.findMany({
+      where: search
+        ? { username: { contains: search, mode: "insensitive" } }
+        : undefined,
       select:userSelect
     });
   },
