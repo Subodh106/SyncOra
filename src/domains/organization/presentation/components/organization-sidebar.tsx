@@ -9,6 +9,7 @@ import {
   FolderKanban,
   Sparkles,
   Plus,
+  UserPlus,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -32,6 +33,7 @@ import type {
 } from "../types/organization-ui.types";
 import { CreateWorkspaceDialog } from "@/domains/workspace/presentation/components/create-workspace-dialog";
 import { activeUserContextType } from "@/domains/identity/domain/types/user.types";
+import { AddMemberSheet } from "./add-member";
 
 type OrganizationSidebarProps = {
   data: activeUserContextType,
@@ -63,9 +65,13 @@ export function OrganizationSidebar({
   onWorkspaceCreated,
 }: OrganizationSidebarProps) {
   const [createOrganizationOpen, setCreateOrganizationOpen] = useState(false);
+  const [addMemberOpen, setAddMemberOpen] = useState(false);
   const [createWorkspaceOrganizationId, setCreateWorkspaceOrganizationId] = useState<string | null>(null);
   const username = data.user.username;
   const userInitial = username.trim().charAt(0).toUpperCase() || "U";
+  const activeOrganization = organizations.find(
+    (organization) => organization.id === activeOrganizationId,
+  );
 
   return (
     <aside className="flex h-full min-h-0 w-full shrink-0 flex-col bg-muted/30 md:sticky md:top-0 md:h-screen md:min-h-screen md:w-68 md:border-r">
@@ -100,13 +106,28 @@ export function OrganizationSidebar({
             <Building2 />
             Create organization
           </DropdownMenuItem>
+          {data.activeOrganizationMemberShip?.role === "ADMIN" && activeOrganization && (
+            <DropdownMenuItem onClick={() => setAddMemberOpen(true)}>
+              <UserPlus />
+              Add member
+            </DropdownMenuItem>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
-      <CreateOrganizationDialog
+      {data?.activeOrganizationMemberShip?.role==="ADMIN"&&<CreateOrganizationDialog
         onCreated={onOrganizationCreated}
         onOpenChange={setCreateOrganizationOpen}
         open={createOrganizationOpen}
-      />
+      />}
+      {activeOrganization && data.activeOrganizationMemberShip?.role === "ADMIN" && (
+        <AddMemberSheet
+          currentUser={data.user}
+          onOpenChange={setAddMemberOpen}
+          open={addMemberOpen}
+          organizationName={activeOrganization.name}
+        />
+      )}
+
       {createWorkspaceOrganizationId && (
         <CreateWorkspaceDialog
           organizationId={createWorkspaceOrganizationId}
