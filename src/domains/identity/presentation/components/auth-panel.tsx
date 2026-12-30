@@ -2,7 +2,7 @@
 
 import {useState } from "react";
 import type { FormEvent } from "react";
-import {  useLoginUser, useRegisterUser } from "../hooks/user-auth-mutation";
+import {  useLoginUser, useRegisterUser } from "../hooks/queryHooks/user-auth-mutation";
 
 
 export function AuthPanel() {
