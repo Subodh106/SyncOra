@@ -13,9 +13,10 @@ export async function registerUser(email: string, username: string, password: st
   if (isEmailExist) {
     throw new ApiError(409, "Email already exists!");
   }
-
-  const passwordHash = await hashPassword(password);
-  return await userRepository.create({ email, username, passwordHash });
+  const passwordHash = await hashPassword(password); 
+  const createdUser =  await userRepository.create({ email, username, passwordHash });
+  await userRepository.createActiveUserContext(createdUser.id);
+  return createdUser;
 }   
 
 export async function loginUser(email:string,password:string):Promise<userResponse>{
