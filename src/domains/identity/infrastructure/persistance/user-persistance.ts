@@ -39,7 +39,12 @@ export const userRepository:UserRepository = {
   async findAll(search){
     return await prisma.users.findMany({
       where: search
-        ? { username: { contains: search, mode: "insensitive" } }
+        ? {
+            OR: [
+              { username: { contains: search, mode: "insensitive" } },
+              { email: { contains: search, mode: "insensitive" } },
+            ],
+          }
         : undefined,
       select:userSelect
     });
