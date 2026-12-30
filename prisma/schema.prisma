@@ -19,6 +19,8 @@ model users {
   projectMemberships      projectMember[]
   workspaceMemberships    workspaceMember[]
   userContext activeUserContext?
+  sentInvites invite[]     @relation("InviteSender")
+  receivedInvites invite[] @relation("InviteRecipient")
 }
 
 model organization {
@@ -124,4 +126,26 @@ model activeUserContext{
   activeWorkspaceMemberShip   workspaceMember?    @relation(fields: [activeWorkspaceMemberShipId], references: [id])
   activeProjectMemberShip     projectMember?   @relation(fields: [activeProjectMemberShipId], references: [id])
 
+}
+
+model invite{
+  id    String    @id   @default(cuid())
+  invitedBy     String  
+  invitedTo     String
+  status      InviteStatus    @default(PENDING) 
+  invitationType    InvitationType
+  inviter users @relation("InviteSender", fields: [invitedBy], references: [id], onDelete: Cascade)
+  invitee users @relation("InviteRecipient", fields: [invitedTo], references: [id], onDelete: Cascade)
+}
+
+enum InviteStatus{
+  ACCEPTED
+  REJECTED
+  PENDING
+}
+
+enum InvitationType{
+  ORGANIZATION
+  WORKSPACE
+  PROJECT
 }
