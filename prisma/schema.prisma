@@ -32,6 +32,7 @@ model organization {
   creator    users                 @relation("OrganizationCreator", fields: [createdBy], references: [id])
   members    organizationMember[]
   workspaces workspace[]
+  invites    invite[]
 
   @@index([createdBy])
 }
@@ -132,10 +133,15 @@ model invite{
   id    String    @id   @default(cuid())
   invitedBy     String  
   invitedTo     String
+  organizationId String
   status      InviteStatus    @default(PENDING) 
   invitationType    InvitationType
   inviter users @relation("InviteSender", fields: [invitedBy], references: [id], onDelete: Cascade)
   invitee users @relation("InviteRecipient", fields: [invitedTo], references: [id], onDelete: Cascade)
+
+  organization organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
 }
 
 enum InviteStatus{
